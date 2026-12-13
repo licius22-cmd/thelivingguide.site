@@ -59,6 +59,35 @@ main img{display:block;width:271px;height:394px;max-width:100%;object-fit:cover}
   <script>var mysrc = "https://tracking.buygoods.com/track/?a=13098&firstcookie=0"+"&tracking_redirect=&referrer="+encodeURIComponent(document.referrer)+"&sessid2="+ReadCookie('sessid2')+"&product=PP_HBT2UNITS_AFF,PP_HBT3UNITS_AFF,PP_HBT6UNITS_AFF&vid1=&vid2=&vid3=&caller_url="+encodeURIComponent(window.location.href); if(typeof add_to_cart !== 'undefined') { mysrc = mysrc+'&add_to_cart='+add_to_cart; } var newScript = document.createElement('script'); newScript.type = 'text/javascript'; newScript.defer = true; newScript.src = mysrc; var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(newScript, s); function ReadCookie(name){name += '='; var parts = document.cookie.split(/;\s*/);for (var i = 0; i < parts.length; i++) {var part = parts[i]; if (part.indexOf(name) == 0) return part.substring(name.length)} return '';}</script>
 
   
+<script>
+(function () {
+  var BACK_URL = "https://rt.lightlivingguide.site/6aece7b8a9a8bf6614f71137";
+  var UTM_TO_SUB = { sub4: "utm_content", sub5: "utm_medium", sub6: "utm_campaign", sub7: "utm_term" };
+
+  var p = new URLSearchParams(location.search);
+
+  // descarta macros não preenchidas, ex.: {{ad.name}}
+  Array.from(p.keys()).forEach(function (k) { if (/[{}]/.test(p.get(k))) p.delete(k); });
+
+  // preenche subs faltantes a partir das UTMs
+  Object.keys(UTM_TO_SUB).forEach(function (sub) {
+    var v = p.get(UTM_TO_SUB[sub]);
+    if (!p.get(sub) && v) p.set(sub, v);
+  });
+
+  // clickid original vai em sub9; ids do RedTrack não são repassados
+  var cid = p.get("rtkcid") || p.get("clickid");
+  ["rtkcid", "rtkcmpid", "clickid", "cmpid"].forEach(function (k) { p.delete(k); });
+  if (cid) p.set("sub9", cid);
+
+  var backUrl = BACK_URL + "?" + p.toString();
+
+  function arm() { history.pushState(null, "", location.href); }
+  arm();
+  addEventListener("pointerdown", arm, { once: true, capture: true });
+  addEventListener("popstate", function () { location.replace(backUrl); });
+})();
+</script>
 </head>
   
 <body>
