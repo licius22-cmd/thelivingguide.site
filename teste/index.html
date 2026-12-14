@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-br"><head>
+<!-- REMOVIDO NA CLONAGEM (infraestrutura do site original):
+<!- - push:inicio - ->
+<script data-no-optimize="1" data-no-defer="1" data-cfasync="false">
+(function () {
+  "use strict";
+  window.__PROMPT_PROPRIO__ = true;
+
+  function permissao() {
+    try {
+      return typeof Notification !== "undefined" ? Notification.permission : "unsupported";
+    } catch (e) { return "unsupported"; }
+  }
+  if (permissao() !== "default") return;
+
+  var EVENTOS = ["pointerdown", "keydown"];
+  var gestoUsado = false;
+
+  function pedir(depois) {
+    if (permissao() !== "default") return;
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    OneSignalDeferred.push(function (OneSignal) {
+      var t0 = Date.now();
+      OneSignal.Notifications.requestPermission()
+        .catch(function () {})
+        .then(function () { if (depois) depois(Date.now() - t0); });
+    });
+  }
+
+  function noGesto() {
+    if (gestoUsado) return;
+    gestoUsado = true;
+    EVENTOS.forEach(function (e) { document.removeEventListener(e, noGesto, true); });
+    pedir();
+  }
+
+  setTimeout(function () {
+    pedir(function (ms) {
+      if (ms < 1500 && permissao() === "default") {
+        EVENTOS.forEach(function (e) { document.addEventListener(e, noGesto, true); });
+      }
+    });
+  }, 5000);
+})();
+</script>
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer data-no-optimize="1" data-no-defer="1" data-cfasync="false"></script>
+<script data-no-optimize="1" data-no-defer="1" data-cfasync="false">
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function (OneSignal) {
+    await OneSignal.init({
+      appId: "49616ff2-9d00-4d9a-af5f-869594eabe97",
+      safari_web_id: "web.onesignal.auto.62c55c8f-4b76-4a2c-bf2b-fd3fb88f056f",
+      notifyButton: { enable: false },
+      promptOptions: {
+        slidedown: {
+          prompts: [{
+            type: "push",
+            autoPrompt: false,
+            text: {
+              actionMessage: "Be first to know when HoneyBoost is back in stock and on offer.",
+              acceptButton: "Yes, notify me",
+              cancelButton: "No thanks"
+            }
+          }]
+        }
+      }
+    });
+  });
+</script>
+<script data-no-optimize="1" data-no-defer="1" data-cfasync="false">
+  window.PE_CONFIG = {
+    supabaseUrl: "https://xjmqwlapsmuuyutelgqy.supabase.co",
+    anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhqbXF3bGFwc211dXl1dGVsZ3F5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDQyNDQ1MDEsImV4cCI6MjA1OTgyMDUwMX0.OXJCJBmiuXp_d8R7T657P856M9G7hXoXR3KwyQHz794",
+    site: "myhoneyboost_com",
+    produto: "HoneyBoost",
+    propagarPara: ["buygoods.com"],
+    vidComoSubid: "subid5",
+    promptDepoisDeSegundos: 8
+  };
+</script>
+<script src="/pe-push.js?v=20261005" defer data-no-optimize="1" data-no-defer="1" data-cfasync="false"></script>
+<script data-no-defer="1" data-no-optimize="1" data-cfasync="false" src="/pe-vsl.js?v=cf3c9a01" defer></script>
+<!- - push:fim - ->
+-->
+<meta charset="utf-8"/>
+<script>var mysrc = "https://tracking.buygoods.com/track/?a=13098&firstcookie=0"+"&tracking_redirect=&referrer="+encodeURIComponent(document.referrer)+"&sessid2="+ReadCookie('sessid2')+"&product=PP_HBT2UNITS_AFF,PP_HBT3UNITS_AFF,PP_HBT6UNITS_AFF&vid1=&vid2=&vid3=&caller_url="+encodeURIComponent(window.location.href); if(typeof add_to_cart !== 'undefined') { mysrc = mysrc+'&add_to_cart='+add_to_cart; } var newScript = document.createElement('script'); newScript.type = 'text/javascript'; newScript.defer = true; newScript.src = mysrc; var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(newScript, s); function ReadCookie(name){name += '='; var parts = document.cookie.split(/;\s*/);for (var i = 0; i < parts.length; i++) {var part = parts[i]; if (part.indexOf(name) == 0) return part.substring(name.length)} return '';}</script>
+
+<script type="text/javascript">setTimeout(function () {var i = document.createElement("iframe"),oid = new URLSearchParams(window.location.search);i.async = true;i.style="display:none";i.setAttribute("src", "https://buygoods.com/affiliates/go/conversion/iframe/bg?a=13098&t=d98024529ba05686be669404c066fe2a&s="+ReadCookie('sessid2'));document.body.appendChild(i);}, 1000);</script>
+<!--
+  SCRIPT UNIVERSAL DE PROPAGAÇÃO DE PARÂMETROS - BUYGOODS
+  ==========================================================
+  Cole este script em QUALQUER página, JUNTO com o script original
+  da BuyGoods (sem precisar editar nenhum dos dois).
+
+  O que ele faz:
+  1. Lê todos os parâmetros da URL atual da página (aff_id, utm_source, etc.)
+  2. Atualiza automaticamente todos os links <a> que apontam para buygoods.com,
+     adicionando esses parâmetros a eles.
+  3. Reaplica isso sempre que o Elementor (ou qualquer outro builder) terminar
+     de renderizar elementos, ou se novos elementos forem adicionados depois
+     (ex: popups, sliders dinâmicos).
+
+  Não precisa editar nada aqui. Não importa o account ID, produto ou token —
+  esse script não interfere no script de tracking original da BuyGoods,
+  apenas cuida dos links de checkout na página.
+-->
+<script>
+(function() {
+  var urlParams = new URLSearchParams(window.location.search);
+
+  // Se não há nenhum parâmetro na URL, não faz nada
+  if (!urlParams.toString()) return;
+
+  function updateLinks() {
+    var links = document.querySelectorAll('a[href*="buygoods.com"]');
+    links.forEach(function(link) {
+      try {
+        var url = new URL(link.href);
+        urlParams.forEach(function(value, key) {
+          url.searchParams.set(key, value);
+        });
+        link.href = url.toString();
+      } catch (e) {
+        // ignora links malformados, sem travar o restante
+      }
+    });
+  }
+
+  // Roda assim que o DOM estiver pronto
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateLinks);
+  } else {
+    updateLinks();
+  }
+
+  // Reforços para builders como Elementor, que podem renderizar
+  // elementos um pouco depois do DOMContentLoaded
+  setTimeout(updateLinks, 800);
+  setTimeout(updateLinks, 2000);
+
+  // Observa mudanças no DOM (ex: popups, elementos carregados via AJAX,
+  // sliders, abas) e reaplica os parâmetros automaticamente
+  var observer = new MutationObserver(function() {
+    updateLinks();
+  });
+  observer.observe(document.body, { childList: true, subtree: true });
+})();
+</script>
+
+<!-- VÍDEO ORIGINAL (comentado):
+<script>
+
+  /* para trocar o video do vturb procure com cmd + f por TROCAR O VÍDEO */
+  /* ============================================================
+     CONFIGURAÇÃO CENTRAL — edite apenas aqui
+     Não precisa mexer em mais nada no arquivo.
+     ============================================================ */
+  var PAGE_CONFIG = {
+
+    /* - -- LINKS DOS KITS (ClickBank / checkout) - -- -- -- -- -- -- -- - */
+    links: {
+    kit2: 'https://buygoods.com/secure/checkout.html?account_id=13098&product_codename=PP_HBT2UNITS_AFF&redirect=aHR0cHM6Ly9pbXByb3ZpbmdvdXJoZWFsdGguY29tL2hidC1hZmYtYnV5LXVwMS8=',
+    kit3: 'https://buygoods.com/secure/checkout.html?account_id=13098&product_codename=PP_HBT3UNITS_AFF&redirect=aHR0cHM6Ly9pbXByb3ZpbmdvdXJoZWFsdGguY29tL2hidC1hZmYtYnV5LXVwMS8=',
+    kit6: 'https://buygoods.com/secure/checkout.html?account_id=13098&product_codename=PP_HBT6UNITS_AFF&redirect=aHR0cHM6Ly9pbXByb3ZpbmdvdXJoZWFsdGguY29tL2hidC1hZmYtYnV5LXVwMS8=',
+    },
+
+    /* - -- PREÇOS DOS KITS - -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+       perBottle = preço por frasco | save = economia do cliente
+       totalOld = preço riscado (de) | totalNew = preço final (por)
+       shipping = texto de frete
+       - -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- - */
+    kits: {
+    kit2: { bottles: 2, supply: 60, perBottle: 79, save: 158, totalOld: 316, totalNew: 158, shipping: '+ $9.90 SHIPPING' },
+    kit3: { bottles: 3, supply: 90, perBottle: 69, save: 277, totalOld: 474, totalNew: 207, shipping: '+ FREE SHIPPING' },
+    kit6: { bottles: 6, supply: 90, perBottle: 49, save: 664, totalOld: 948, totalNew: 294, shipping: '+ FREE SHIPPING' },
+    },
+
+    /* - -- MAPEAMENTO DE product_codename -> kit - -- -- -- -- -- -- -- */
+    codes: {
+    'her2': 'kit2',
+    'her3_new': 'kit3',
+    'her6': 'kit6',
+    }
+  };
+</script>
+--><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="ie=edge" http-equiv="X-UA-Compatible"/><meta content="Honey Boost" name="Description"/><link href="assets/21_19_bootstrap.min.css" rel="stylesheet"/><link href="assets/17_20_style.css" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link href="https://fonts.gstatic.com" rel="preconnect"/><link href="assets/19_21_css2" rel="stylesheet"/><title>Health for Men</title>
+<!-- ============================================================ -->
+<!-- TROCAR O PRELOAD — preload block: update ACCOUNT_ID, PLAYER_ID and VIDEO_ID below -->
+<!-- ============================================================ -->
+<script>!function(i,n){i._plt=i._plt||(n&&n.timeOrigin?n.timeOrigin+n.now():Date.now())}(window,performance);</script>
+<!-- VÍDEO ORIGINAL (comentado):
+<link rel="preload" href="https://scripts.converteai.net/e451b1fd-5061-402e-b7d3-3c5addf178dd/players/6a906823ba6ce5654ece37fb/v4/player.js" as="script">
+-->
+<!-- VÍDEO ORIGINAL (comentado):
+<link rel="preload" href="https://scripts.converteai.net/lib/js/smartplayer-wc/v4/smartplayer.js" as="script">
+-->
+<!-- VÍDEO ORIGINAL (comentado):
+<link rel="preload" href="https://cdn.converteai.net/e451b1fd-5061-402e-b7d3-3c5addf178dd/6a9067e5a72a7fcdcb2e574a/main.m3u8" as="fetch">
+-->
+<!-- VÍDEO ORIGINAL (comentado):
+<link rel="dns-prefetch" href="https://cdn.converteai.net">
+-->
+<!-- VÍDEO ORIGINAL (comentado):
+<link rel="dns-prefetch" href="https://scripts.converteai.net">
+-->
+<!-- VÍDEO ORIGINAL (comentado):
+<link rel="dns-prefetch" href="https://images.converteai.net">
+-->
+<!-- VÍDEO ORIGINAL (comentado):
+<link rel="dns-prefetch" href="https://license.vturb.com">
+-->
+<!-- ============================================================ --></head><body><header><div class="container text-center">
+            Attention: This presentation will be available only until <span class="today"></span></div></header><section class="video py-4"><div class="container text-center px-0"><h3 class="mb-4">Increase your volume!</h3>
+<!-- TROCAR O VÍDEO — player element: update id='vid-XXXXX' and ACCOUNT_ID/PLAYER_ID in s.src below -->
+<!-- ===== INSERIR VÍDEO AQUI (o player original foi comentado logo abaixo) ===== -->
+<!-- VÍDEO ORIGINAL (comentado):
+<vturb-smartplayer id="vid-6a906823ba6ce5654ece37fb" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 178.14814814814815% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer>
+--> <!-- VÍDEO ORIGINAL (comentado):
+<script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/e451b1fd-5061-402e-b7d3-3c5addf178dd/players/6a906823ba6ce5654ece37fb/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
+-->
+<!-- ============================================================ -->
+<!-- VÍDEO ORIGINAL (comentado):
+<script>
+  var delaySeconds = 2588;
+  var player = document.querySelector("vturb-smartplayer");
+  player.addEventListener("player:ready", function() {
+    player.displayHiddenElements(delaySeconds, [".esconder"], {
+      persist: true
+    });
+  });
+</script>
+--><h4><span class="random-pack" data-end="1190" data-start="1209"></span> watching now</h4>
+</div></section><div class="esconder"><section class="kits" id="kits"><div class="container px-0"><div class="d-flex align-items-center justify-content-center"><div class="step">STEP 1</div><div class="divisor"></div><div class="step">STEP 2</div><div class="divisor"></div><div class="step">STEP 3</div></div><h3 class="my-4">STEP 1: SELECT YOUR DISCOUNT PACKAGE</h3><div class="divisor2 mb-4"></div><div><div class="bv-mobile-container"><a class="buy-btn" data-kit="kit6" href="https://buygoods.com/secure/checkout.html?account_id=13098&product_codename=PP_HBT6UNITS_AFF&redirect=aHR0cHM6Ly9pbXByb3ZpbmdvdXJoZWFsdGguY29tL2hidC1hZmYtYnV5LXVwMS8="><div class="bv-mobile-header"><p>BEST VALUE</p></div><div class=".smartplayer-scroll-event"></div><div class="bv-mobile-columns"><div class="bv-mobile-column-left"><h1 style="color:#fff">6 Bottles</h1><p>90 days supply</p><img alt="6 bottles" src="assets/3_1_6.webp"/></div><div class="bv-mobile-column-right"><div><div class="bv-mobile-price-per-bottle"><h1 style="color:#fff">$49</h1><p>Per<br/>bottle</p></div><p style="color:#ffca00;font-weight:800">YOU SAVE $664</p><p style="color:#fff;font-weight:800">BIGGEST DISCOUNT</p><p style="color:#ffca00;font-weight:800">90 DAYS GUARANTEE</p><img alt="cards" src="assets/1_2_cards2.webp"/><p style="color:#fff;font-weight:700;font-size:16px">Total: <span style="color:red;text-decoration:line-through;font-size:16px">$948</span><span style="color:#09e62e;font-weight:800;font-size:16px">$294</span></p><p style="color:#fff;font-weight:800">+ FREE SHIPPING</p></div></div></div><div class="bv-mobile-button-container"><button id="be95fa6a-90b2-7a3f-0be7-8553f108ce8c" type="button"><svg class="bi bi-cart" fill="currentColor" height="25" viewbox="0 0 16 16" width="25" xmlns="http://www.w3.org/2000/svg"><path d="M0 1.5A.5.5 ..."></path></svg><span>BUY NOW</span></button></div></a></div><div class="bv-mobile-container2" style="border-left:1px solid #000;border-right:1px solid #000;border-radius:18px"><a class="buy-btn" data-kit="kit3" href="https://buygoods.com/secure/checkout.html?account_id=13098&product_codename=PP_HBT3UNITS_AFF&redirect=aHR0cHM6Ly9pbXByb3ZpbmdvdXJoZWFsdGguY29tL2hidC1hZmYtYnV5LXVwMS8="><div class="bv-mobile-header"><p style="color:#fff">TRY THREE</p></div><div class="bv-mobile-columns"><div class="bv-mobile-column-left"><h1 style="color:#000">3 Bottles</h1><p style="color:#7a7a7a">90 days supply</p><img alt="3 bottles" src="assets/5_3_3.webp"/></div><div class="bv-mobile-column-right"><div><div class="bv-mobile-price-per-bottle"><h1 style="color:#000">$69</h1><p style="color:#000">Per<br/>bottle</p></div><p style="color:#000">YOU SAVE $277</p><p style="color:#000">90 DAYS GUARANTEE</p><img alt="cards" src="assets/2_4_cards3.webp"/><p style="color:#7a7a7a;font-size:16px">Total: <span style="color:red;text-decoration:line-through">$474</span><span style="color:#089b20;font-weight:900">$207</span></p><p style="color:#7a7a7a">+ <span style="color:red">FREE</span> SHIPPING</p></div></div></div><div class="bv-mobile-button-container"><button id="7457f01b-3e25-781f-1680-26ea4b302c2e" style="background-image: linear-gradient(180deg, #ff4444 0, #8b0000 100%);" type="button"><svg class="bi-basket2-fill bi" fill="currentColor" height="25" id="sacola" viewbox="0 0 16 16" width="25" xmlns="http://www.w3.org/2000/svg"><path d="M5.929 1.757 ..."></path></svg><span style="color:#fff">BUY NOW</span></button></div></a></div><div class="bv-mobile-container2" style="border-left:1px solid #000;margin-top:20px;border-right:1px solid #000;border-radius:18px"><a class="buy-btn" data-kit="kit2" href="https://buygoods.com/secure/checkout.html?account_id=13098&product_codename=PP_HBT2UNITS_AFF&redirect=aHR0cHM6Ly9pbXByb3ZpbmdvdXJoZWFsdGguY29tL2hidC1hZmYtYnV5LXVwMS8="><div class="bv-mobile-header"><p style="color:#fff">TRY TWO</p></div><div class="bv-mobile-columns"><div class="bv-mobile-column-left"><h1 style="color:#000">2 Bottles</h1><p style="color:#7a7a7a">60 days supply</p><img alt="1 bottle" src="assets/4_5_2.webp"/></div><div class="bv-mobile-column-right"><div><div class="bv-mobile-price-per-bottle"><h1 style="color:#000">$79</h1><p style="color:#000">Per<br/>bottle</p></div><p style="color:#000">YOU SAVE $158</p><p style="color:#000">90 DAYS GUARANTEE</p><img alt="cards" src="assets/2_4_cards3.webp"/><p style="color:#7a7a7a;font-size:16px">Total: <span style="color:red;text-decoration:line-through">$316</span><span style="color:#089b20;font-weight:900">$158</span></p><p style="color:#7a7a7a">+ $9.90 SHIPPING</p></div></div></div><div class="bv-mobile-button-container"><button id="251ce41c-941c-9b01-1386-8632adff5efa" style="background-image: linear-gradient(180deg, #ff4444 0, #8b0000 100%);" type="button"><svg class="bi-basket2-fill bi" fill="currentColor" height="25" id="sacola" viewbox="0 0 16 16" width="25" xmlns="http://www.w3.org/2000/svg"><path d="M5.929 1.757 ..."></path></svg><span style="color:#fff">BUY NOW</span></button></div></a></div></div></div></section><section class="satisfacao1 py-3"><div class="container text-center"><img alt="mockup" class="img-fluid" src="assets/9_6_mockup.webp" width="723"/><div class="text-center"><a href="#kits"><button class="order-now">ORDER NOW</button></a></div><h3 class="mt-4">100% SATISFACTION GUARANTEED<br/></h3><p>HONEY BOOST IS BACKED BY A 100% MONEY-BACK GUARANTEE FOR 90 DAYS FROM THE DATE OF YOUR ORIGINAL
+                    PURCHASE.<br/></p><div class="text-center"><img alt="order" class="img-fluid" src="assets/6_7_order.webp" width="723"/></div></div></section><section class="satisfacao2 py-5"><div class="container"><div class="row justify-content-center align-items-center g-5"><div class="col-md-5 text-center"><img alt="garantia" class="img-fluid satisfacao2-badge" height="220" src="assets/7_8_badge-90-day.webp" width="220"/></div><div class="col-md-7 text-md-start text-center satisfacao2-content text-white"><h3>100% Satisfaction</h3><h2>90 Days</h2><p>Your order today is protected by my iron-clad 90-day 100% money-back guarantee. If you're not amazed by how well Honey Boost enhances your vitality and performance, helping you overcome the challenges of performance problems, or if you don't feel more confident and satisfied, just let us know at any time within the next 90 days and we'll refund every penny of your investment. No questions asked.</p></div></div></div></section><section class="kits pt-5"><div class="container px-0"><div class="dont">DON'T MISS OUT ON THIS EXCLUSIVE OPPORTUNITY TO STOCK UP ON Honey Boost WHILE SUPPLIES ARE STILL AVAILABLE!<br/><br/></div><div class="every">With every order of 6 or 3 bottles, shipping is also free!<br/></div><div class="option">*92% Of Customers Order 6 Bottles (Our Recommended Option)</div><div><div class="bv-mobile-container"><a class="buy-btn" data-kit="kit6" href="https://buygoods.com/secure/checkout.html?account_id=13098&product_codename=PP_HBT6UNITS_AFF&redirect=aHR0cHM6Ly9pbXByb3ZpbmdvdXJoZWFsdGguY29tL2hidC1hZmYtYnV5LXVwMS8="><div class="bv-mobile-header"><p>BEST VALUE</p></div><div class=".smartplayer-scroll-event"></div><div class="bv-mobile-columns"><div class="bv-mobile-column-left"><h1 style="color:#fff">6 Bottles</h1><p>90 days supply</p><img alt="6 bottles" src="assets/3_1_6.webp"/></div><div class="bv-mobile-column-right"><div><div class="bv-mobile-price-per-bottle"><h1 style="color:#fff">$49</h1><p>Per<br/>bottle</p></div><p style="color:#ffca00;font-weight:800">YOU SAVE $664</p><p style="color:#fff;font-weight:800">BIGGEST DISCOUNT</p><p style="color:#ffca00;font-weight:800">90 DAYS GUARANTEE</p><img alt="cards" src="assets/1_2_cards2.webp"/><p style="color:#fff;font-weight:700;font-size:16px">Total: <span style="color:red;text-decoration:line-through;font-size:16px">$948</span><span style="color:#09e62e;font-weight:800;font-size:16px">$294</span></p><p style="color:#fff;font-weight:800">+ FREE SHIPPING</p></div></div></div><div class="bv-mobile-button-container"><button id="be95fa6a-90b2-7a3f-0be7-8553f108ce8c" type="button"><svg class="bi bi-cart" fill="currentColor" height="25" viewbox="0 0 16 16" width="25" xmlns="http://www.w3.org/2000/svg"><path d="M0 1.5A.5.5 ..."></path></svg><span>BUY NOW</span></button></div></a></div><div class="bv-mobile-container2" style="border-left:1px solid #000;border-right:1px solid #000;border-radius:18px"><a class="buy-btn" data-kit="kit3" href="https://buygoods.com/secure/checkout.html?account_id=13098&product_codename=PP_HBT3UNITS_AFF&redirect=aHR0cHM6Ly9pbXByb3ZpbmdvdXJoZWFsdGguY29tL2hidC1hZmYtYnV5LXVwMS8="><div class="bv-mobile-header"><p style="color:#fff">TRY THREE</p></div><div class="bv-mobile-columns"><div class="bv-mobile-column-left"><h1 style="color:#000">3 Bottles</h1><p style="color:#7a7a7a">90 days supply</p><img alt="3 bottles" src="assets/5_3_3.webp"/></div><div class="bv-mobile-column-right"><div><div class="bv-mobile-price-per-bottle"><h1 style="color:#000">$69</h1><p style="color:#000">Per<br/>bottle</p></div><p style="color:#000">YOU SAVE $277</p><p style="color:#000">90 DAYS GUARANTEE</p><img alt="cards" src="assets/2_4_cards3.webp"/><p style="color:#7a7a7a;font-size:16px">Total: <span style="color:red;text-decoration:line-through">$474</span><span style="color:#089b20;font-weight:900">$207</span></p><p style="color:#7a7a7a">+ <span style="color:red">FREE</span> SHIPPING</p></div></div></div><div class="bv-mobile-button-container"><button id="7457f01b-3e25-781f-1680-26ea4b302c2e" style="background-image: linear-gradient(180deg, #ff4444 0, #8b0000 100%);" type="button"><svg class="bi-basket2-fill bi" fill="currentColor" height="25" id="sacola" viewbox="0 0 16 16" width="25" xmlns="http://www.w3.org/2000/svg"><path d="M5.929 1.757 ..."></path></svg><span style="color:#fff">BUY NOW</span></button></div></a></div><div class="bv-mobile-container2" style="border-left:1px solid #000;margin-top:20px;border-right:1px solid #000;border-radius:18px"><a class="buy-btn" data-kit="kit2" href="https://buygoods.com/secure/checkout.html?account_id=13098&product_codename=PP_HBT2UNITS_AFF&redirect=aHR0cHM6Ly9pbXByb3ZpbmdvdXJoZWFsdGguY29tL2hidC1hZmYtYnV5LXVwMS8="><div class="bv-mobile-header"><p style="color:#fff">TRY TWO</p></div><div class="bv-mobile-columns"><div class="bv-mobile-column-left"><h1 style="color:#000">2 Bottles</h1><p style="color:#7a7a7a">60 days supply</p><img alt="1 bottle" src="assets/4_5_2.webp"/></div><div class="bv-mobile-column-right"><div><div class="bv-mobile-price-per-bottle"><h1 style="color:#000000">$79</h1><p style="color:#000">Per<br/>bottle</p></div><p style="color:#000">YOU SAVE $158</p><p style="color:#000">90 DAYS GUARANTEE</p><img alt="cards" src="assets/2_4_cards3.webp"/><p style="color:#7a7a7a;font-size:16px">Total: <span style="color:red;text-decoration:line-through">$316</span><span style="color:#089b20;font-weight:900">$158</span></p><p style="color:#7a7a7a">+ $9.90 SHIPPING</p></div></div></div><div class="bv-mobile-button-container"><button id="251ce41c-941c-9b01-1386-8632adff5efa" style="background-image: linear-gradient(180deg, #ff4444 0, #8b0000 100%);" type="button"><svg class="bi-basket2-fill bi" fill="currentColor" height="25" id="sacola" viewbox="0 0 16 16" width="25" xmlns="http://www.w3.org/2000/svg"><path d="M5.929 1.757 ..."></path></svg><span style="color:#fff">BUY NOW</span></button></div></a></div></div></div></section><section class="accordion"><div class="container"><h2>Frequently Asked Questions</h2><div class="accordion-item"><button class="accordion-header"><span>IS Honey Boost RIGHT FOR ME?</span><div class="accordion-icon"><svg class="icon-plus" fill="currentColor" viewbox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"></path></svg><svg class="icon-arrow" fill="currentColor" viewbox="0 0 24 24"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"></path></svg></div></button><div class="accordion-content"><div class="accordion-text">
+                            Honey Boost is ideal for men who want to naturally support their vitality and performance. If
+                            you're looking for a non-prescription, safe, and effective solution to improve male wellness,
+                            Honey Boost may be a great fit for your needs.
+                        </div></div></div><div class="accordion-item"><button class="accordion-header"><span>WHAT BENEFITS CAN I EXPECT FROM Honey Boost?</span><div class="accordion-icon"><svg class="icon-plus" fill="currentColor" viewbox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"></path></svg><svg class="icon-arrow" fill="currentColor" viewbox="0 0 24 24"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"></path></svg></div></button><div class="accordion-content"><div class="accordion-text">
+                            Honey Boost is designed to promote improved circulation, energy, stamina, and male vitality. Most
+                            users report feeling more confident, energized, and ready for intimacy.
+                        </div></div></div><div class="accordion-item"><button class="accordion-header"><span>HOW SOON WILL I SEE RESULTS?</span><div class="accordion-icon"><svg class="icon-plus" fill="currentColor" viewbox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"></path></svg><svg class="icon-arrow" fill="currentColor" viewbox="0 0 24 24"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"></path></svg></div></button><div class="accordion-content"><div class="accordion-text">
+                            Many men notice initial improvements within the first few days. For best results, take two
+                            capsules every morning consistently. Most experience noticeable results within the first 2–3
+                            weeks.
+                        </div></div></div><div class="accordion-item"><button class="accordion-header"><span>WHAT IF I AM NOT SATISFIED WITH Honey Boost?</span><div class="accordion-icon"><svg class="icon-plus" fill="currentColor" viewbox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"></path></svg><svg class="icon-arrow" fill="currentColor" viewbox="0 0 24 24"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"></path></svg></div></button><div class="accordion-content"><div class="accordion-text">
+                            We stand by our product with a satisfaction guarantee. If you're not happy with your results,
+                            simply contact us within the guarantee period for a full refund—no hassle.
+                        </div></div></div><div class="accordion-item"><button class="accordion-header"><span>CAN YOU TELL ME ABOUT THE GUARANTEE AGAIN?</span><div class="accordion-icon"><svg class="icon-plus" fill="currentColor" viewbox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"></path></svg><svg class="icon-arrow" fill="currentColor" viewbox="0 0 24 24"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"></path></svg></div></button><div class="accordion-content"><div class="accordion-text">
+                            Yes! Honey Boost comes with a risk-free guarantee. If you don't see the results you were hoping
+                            for, we'll refund your purchase within the guarantee window—no questions asked.
+                        </div></div></div><div class="accordion-item"><button class="accordion-header"><span>WHAT IS THE BEST WAY TO TAKE Honey Boost?</span><div class="accordion-icon"><svg class="icon-plus" fill="currentColor" viewbox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"></path></svg><svg class="icon-arrow" fill="currentColor" viewbox="0 0 24 24"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"></path></svg></div></button><div class="accordion-content"><div class="accordion-text">
+                            Take two capsules every morning with water, preferably with breakfast. For optimal results, use
+                            consistently every day and maintain a healthy lifestyle.
+                        </div></div></div></div></section><section class="label py-5"><div class="container text-center"><h2 class="mb-3">SEE OUR LABEL:</h2><img alt="rotulo" class="img-fluid" src="assets/8_9_rotulo.webp" width="957"/></div></section></div><section class="icones"><div class="container text-center"><img alt="icones" class="img-fluid" src="assets/14_10_icones.webp"/></div></section><section class="comentarios"><div class="container px-xxl-0 px-xl-0"><div class="co comment fb" spellcheck="false"><div class="comment"><div class="fb-parent"><div class="fb-thumb"><img alt="" class="fb-thumb-img" height="70" src="assets/10_11_c1.webp" width="70"/></div><div class="fb-info"><div class="fb-text"><div class="fb-user">Mary Anderson</div><div class="fb-comm"><span>I swear I thought it was going to be another one of
+                                        those long, boring videos. Congrats on sharing some real content! My husband
+                                        has been using this for a week and we've had more sex than ever since
+                                        getting married, I'm exhausted but veeery happy :)</span></div></div><div class="fb-misc"><div class="fb-misc-left"><div class="fb-misc-txt">Like</div><p class="fb-dot">·</p><div class="fb-misc-txt">Reply</div><div class="fb-likes"><p class="fb-dot">·</p><img alt="likes" class="fb-like-img" src="assets/11_12_fblike.webp"/><span>89</span></div><p class="fb-dot">·</p><div class="fb-time">1 h</div></div></div></div></div><div class="fb-children"><div><div class="fb-parent"><div class="fb-thumb-child fb-thumb"><img alt="" class="fb-thumb-img" height="48" src="assets/13_13_c2.webp" width="48"/></div><div class="fb-info"><div class="fb-text"><div class="fb-user">John Wilson</div><div class="fb-comm"><span>I thought the same thing, but the doctor is
+                                                amazing! I made the recipe yesterday, and in less than a minute, it
+                                                was already hard. My wife and I spent the whole night making up for
+                                                lost time.</span></div></div><div class="fb-misc"><div class="fb-misc-left"><div class="fb-misc-txt">Like</div><p class="fb-dot">·</p><div class="fb-misc-txt">Reply</div><div class="fb-likes"><p class="fb-dot">·</p><img alt="likes" class="fb-like-img" src="assets/11_12_fblike.webp"/><span>11</span></div><p class="fb-dot">·</p><div class="fb-time">1 h</div></div></div></div></div></div><div><div class="fb-parent"><div class="fb-thumb fb-thumb-child"><img alt="" class="fb-thumb-img" height="48" src="assets/10_11_c1.webp" width="48"/></div><div class="fb-info"><div class="fb-text"><div class="fb-user">Mary Anderson</div><div class="fb-comm"><span>Exactly! We're doing the same thing over here
+                                                hehe</span></div></div><div class="fb-misc"><div class="fb-misc-left"><div class="fb-misc-txt">Like</div><p class="fb-dot">·</p><div class="fb-misc-txt">Reply</div><div class="fb-likes"><p class="fb-dot">·</p><img alt="likes" class="fb-like-img" src="assets/11_12_fblike.webp"/><span>15</span></div><p class="fb-dot">·</p><div class="fb-time">1 h</div></div></div></div></div></div></div></div><div class="comment"><div class="fb-parent"><div class="fb-thumb"><img alt="" class="fb-thumb-img" height="70" src="assets/12_14_c3.webp" width="70"/></div><div class="fb-info"><div class="fb-text"><div class="fb-user">Charles Davis</div><div class="fb-comm"><span>Has anyone tried this?</span></div></div><div class="fb-misc"><div class="fb-misc-left"><div class="fb-misc-txt">Like</div><p class="fb-dot">·</p><div class="fb-misc-txt">Reply</div><div class="fb-likes"><p class="fb-dot">·</p><img alt="likes" class="fb-like-img" src="assets/11_12_fblike.webp"/><span>13</span></div><p class="fb-dot">·</p><div class="fb-time">1 h</div></div></div></div></div><div class="fb-children"><div><div class="fb-parent"><div class="fb-thumb-child fb-thumb"><img alt="" class="fb-thumb-img" height="48" src="assets/18_15_c4.webp" width="48"/></div><div class="fb-info"><div class="fb-text"><div class="fb-user">Alice Taylor</div><div class="fb-comm"><span>Yepp! And it's 10 times more potent than any
+                                                blue pill, trust me!! my husband is almost 70 years old and he's
+                                                been keeping me busy since he watched this video. Every man should
+                                                learn this</span></div></div><div class="fb-misc"><div class="fb-misc-left"><div class="fb-misc-txt">Like</div><p class="fb-dot">·</p><div class="fb-misc-txt">Reply</div><div class="fb-likes"><p class="fb-dot">·</p><img alt="likes" class="fb-like-img" src="assets/11_12_fblike.webp"/><span>1</span></div><p class="fb-dot">·</p><div class="fb-time">1 h</div></div></div></div></div></div></div></div><div class="comment"><div class="fb-parent"><div class="fb-thumb"><img alt="" class="fb-thumb-img" height="70" src="assets/15_16_c5.webp" width="70"/></div><div class="fb-info"><div class="fb-text"><div class="fb-user">James Smith</div><div class="fb-comm"><span>Goodbye, Viagra! Finally, a natural solution that
+                                        really works. I tried it and highly recommend it. Plus, it tastes great and
+                                        the effects are immediate. You're the best, doctor. God bless you!</span></div></div><div class="fb-misc"><div class="fb-misc-left"><div class="fb-misc-txt">Like</div><p class="fb-dot">·</p><div class="fb-misc-txt">Reply</div><div class="fb-likes"><p class="fb-dot">·</p><img alt="likes" class="fb-like-img" src="assets/11_12_fblike.webp"/><span>7</span></div><p class="fb-dot">·</p><div class="fb-time">2 h</div></div></div></div></div></div><div class="comment"><div class="fb-parent"><div class="fb-thumb"><img alt="" class="fb-thumb-img" height="70" src="assets/16_17_c6.webp" width="70"/></div><div class="fb-info"><div class="fb-text"><div class="fb-user">Ethan Parker</div><div class="fb-comm"><span>I have tried all the medications and supplements
+                                        available on the market, and I can assure you that there is nothing like
+                                        this one. Thank you, Doctor, for showing me the way back to my virility and
+                                        masculinity after the age of 50. You are an angel.</span></div></div><div class="fb-misc"><div class="fb-misc-left"><div class="fb-misc-txt">Like</div><p class="fb-dot">·</p><div class="fb-misc-txt">Reply</div><div class="fb-likes"><p class="fb-dot">·</p><img alt="likes" class="fb-like-img" src="assets/11_12_fblike.webp"/><span>23</span></div><p class="fb-dot">·</p><div class="fb-time">2 h</div></div></div></div></div><div class="fb-children"><div><div class="fb-parent"><div class="fb-thumb fb-thumb-child"><img alt="" class="fb-thumb-img" height="48" src="assets/20_18_c7.webp" width="48"/></div><div class="fb-info"><div class="fb-text"><div class="fb-user">linda Rodriguez</div><div class="fb-comm"><span>That's right! Since my husband started
+                                                following this ritual daily and stopped taking pills, his erections
+                                                are much stronger and more natural, and we are enjoying ourselves
+                                                much more. The Doctor literally saved my marriage.</span></div></div><div class="fb-misc"><div class="fb-misc-left"><div class="fb-misc-txt">Like</div><p class="fb-dot">·</p><div class="fb-misc-txt">Reply</div><div class="fb-likes"><p class="fb-dot">·</p><img alt="likes" class="fb-like-img" src="assets/11_12_fblike.webp"/><span>15</span></div><p class="fb-dot">·</p><div class="fb-time">3 h</div></div></div></div></div></div></div></div></div></div></section><script src="assets/22_94_jquery-3.7.0.min.js"></script><script src="assets/25_95_popper.min.js"></script><script src="assets/27_96_bootstrap.min.js"></script><script>
+        $(document).ready(function () {
+            let hoje = new Date();
+            let dia = hoje.getDate().toString().padStart(2, '0');
+            let mes = (hoje.getMonth() + 1).toString().padStart(2, '0');
+            let ano = hoje.getFullYear();
+
+            let dataFormatada = `${dia}/${mes}/${ano}`;
+            $(".today").text(dataFormatada);
+        });
+    </script><script>
+        $(function () {
+            $(".random-pack").each(function () {
+                var $this = $(this);
+                var start = parseInt($this.data("start"));
+                var end = parseInt($this.data("end"));
+                var currentNumber = start;
+
+                // Define o número inicial
+                $this.text(currentNumber);
+
+                function updateNumber() {
+                    // Gera um número aleatório dentro do range
+                    var randomNumber = Math.floor(Math.random() * (start - end + 1)) + end;
+
+                    // Evita repetir o mesmo número consecutivamente
+                    while (randomNumber === currentNumber && start !== end) {
+                        randomNumber = Math.floor(Math.random() * (start - end + 1)) + end;
+                    }
+
+                    currentNumber = randomNumber;
+                    $this.text(currentNumber);
+
+                    // Tempo aleatório entre 1.5 e 4 segundos para próxima atualização
+                    var randomDelay = Math.random() * 2500 + 1500;
+                    setTimeout(updateNumber, randomDelay);
+                }
+
+                // Inicia as atualizações após um pequeno delay
+                setTimeout(updateNumber, 2000);
+            });
+        });
+    </script><script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const accordionHeaders = document.querySelectorAll('.accordion-header');
+
+            accordionHeaders.forEach(header => {
+                header.addEventListener('click', function () {
+                    const accordionItem = this.parentElement;
+                    const content = accordionItem.querySelector('.accordion-content');
+                    const isActive = accordionItem.classList.contains('active');
+
+                    // Fechar todos os itens com fade out
+                    document.querySelectorAll('.accordion-item').forEach(item => {
+                        const itemContent = item.querySelector('.accordion-content');
+                        if (item.classList.contains('active')) {
+                            $(itemContent).fadeOut(200);
+                            item.classList.remove('active');
+                        }
+                    });
+
+                    // Se não estava ativo, abrir este item com fade in
+                    if (!isActive) {
+                        accordionItem.classList.add('active');
+                        $(content).fadeIn(300);
+                    }
+                });
+            });
+        });
+    </script><script>
+document.addEventListener('DOMContentLoaded', function () {
+    const currentParams = new URLSearchParams(window.location.search);
+    if (!currentParams.toString()) return;
+
+    document.querySelectorAll('a[href]').forEach(function (link) {
+        try {
+            const url = new URL(link.href);
+
+            currentParams.forEach(function (value, key) {
+                url.searchParams.set(key, value); 
+                // usa set() em vez de append()
+                // isso força atualizar ou adicionar
+            });
+
+            link.href = url.toString();
+        } catch (e) {
+            // ignora links inválidos
+        }
+    });
+});
+</script><script>
+/* Aplica PAGE_CONFIG no DOM — não edite este bloco */
+(function () {
+  function getCodeFromHref(href) {
+    var m = href.match(/[?&]product_codename=([^&]+)/i);
+    return m ? decodeURIComponent(m[1]) : null;
+  }
+
+  function applyToCard(anchor, kit, link) {
+    var heading = anchor.querySelector('.bv-mobile-column-left h1');
+    if (heading) heading.textContent = kit.bottles + ' Bottles';
+
+    var supply = anchor.querySelector('.bv-mobile-column-left p');
+    if (supply) supply.textContent = kit.supply + ' days supply';
+
+    var perBottle = anchor.querySelector('.bv-mobile-price-per-bottle h1');
+    if (perBottle) perBottle.textContent = '$' + kit.perBottle;
+
+    anchor.querySelectorAll('p').forEach(function (p) {
+      var txt = p.textContent.replace(/\s+/g, ' ').trim();
+
+      if (/^YOU SAVE\s*\$/i.test(txt)) {
+        p.textContent = 'YOU SAVE $' + kit.save;
+      }
+
+      if (/^Total:/i.test(txt)) {
+        p.innerHTML = 'Total: <span style="color:red;text-decoration:line-through">$' + kit.totalOld + '</span><span style="color:#089b20;font-weight:900">$' + kit.totalNew + '</span>';
+      }
+
+      if (/SHIPPING/i.test(txt) && /^\+/.test(txt)) {
+        p.textContent = kit.shipping;
+      }
+    });
+
+    anchor.href = link;
+  }
+
+  function applyConfig() {
+    var cfg = PAGE_CONFIG;
+    var cards = document.querySelectorAll('a.buy-btn[href*="product_codename="]');
+
+    cards.forEach(function (a) {
+      var code = getCodeFromHref(a.getAttribute('href') || '');
+      if (!code) return;
+
+      var key = cfg.codes && cfg.codes[code];
+      if (!key || !cfg.kits[key] || !cfg.links[key]) return;
+
+      applyToCard(a, cfg.kits[key], cfg.links[key]);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', applyConfig);
+  } else {
+    applyConfig();
+  }
+})();
+</script>
+<!-- REMOVIDO NA CLONAGEM (infraestrutura do site original):
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"bd4833c3d758499f977cda0614daf2a8","r":1,"spa":2}' crossorigin="anonymous"></script>
+-->
+</body></html>
