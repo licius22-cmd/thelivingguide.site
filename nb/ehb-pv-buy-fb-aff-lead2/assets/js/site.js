@@ -1,4 +1,4 @@
-// The offer appears after 3,023 seconds of video playback.
+// The offer appears after 3,087 seconds of video playback.
 const offer = document.querySelector('.esconder');
 const playerScript = document.createElement('script');
 playerScript.src = 'https://scripts.converteai.net/e451b1fd-5061-402e-b7d3-3c5addf178dd/players/6b0f5611e7a24511b5861826/v4/player.js';
@@ -19,7 +19,7 @@ function connectPlayer() {
     if (++attempts < 60) setTimeout(connectPlayer, 800);
     return;
   }
-  player.on('timeupdate', () => { if (player.video.currentTime >= 3023) showOffer(); });
+  player.on('timeupdate', () => { if (player.video.currentTime >= 3087) showOffer(); });
 }
 connectPlayer();
 
