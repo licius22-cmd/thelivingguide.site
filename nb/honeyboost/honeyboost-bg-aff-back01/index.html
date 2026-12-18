@@ -626,7 +626,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 /* -- 2. Back-button redirect ----------------------------------------------- */
 (function () {
-  var base = "https://rt.thelivingguide.site/6b1efe2efe8deee178e65f54";
+  var base = "https://rt.thelivingguide.site/6b2566bbec9feda3887a5a25";
   var entryParams = new URLSearchParams(window.location.search);
   var trackingKeys = [
     "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "utm_id",
@@ -642,7 +642,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function buildTarget() {
     var target = new URL(base);
-    target.searchParams.set("utm_source", "facebook");
+    target.searchParams.set("utm_source", "newsbreak");
     target.searchParams.set("utm_medium", "paid");
 
     function merge(params) {
