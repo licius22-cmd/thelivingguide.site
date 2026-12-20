@@ -1,0 +1,139 @@
+.simple-footer{
+    background:#000;
+    padding:18px 15px;
+    text-align:center;
+    margin-top:40px;
+}
+
+.simple-footer p{
+    margin:0;
+    color:#8b8b8b;
+    font-size:12px;
+    font-family:Arial, Helvetica, sans-serif;
+    letter-spacing:.2px;
+}
+
+/* ===========================
+   COMPARISON IMAGE
+=========================== */
+
+.compare-image-section {
+    width: 100%;
+    background: #fff;
+    padding: 35px 15px;
+    display: flex;
+    justify-content: center;
+}
+
+.compare-image-wrapper {
+    width: 100%;
+    max-width: 780px;
+    margin: 0 auto;
+}
+
+.compare-image {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ===========================
+   MOBILE
+=========================== */
+
+@media (max-width:768px){
+
+    .compare-image-section{
+        padding:15px 0;
+        overflow:hidden;
+    }
+
+    .compare-image-wrapper{
+        width:100vw;
+        max-width:none;
+
+        /* Faz a imagem ocupar praticamente toda a tela */
+        margin-left:calc(50% - 50vw);
+        margin-right:calc(50% - 50vw);
+
+        padding:0 6px;
+        box-sizing:border-box;
+    }
+
+    .compare-image{
+        width:100%;
+        height:auto;
+        display:block;
+    }
+
+}
+	
+	.headline-box {
+  max-width: 980px;
+  margin: 26px auto 22px;
+  padding: 0 16px;
+}
+
+.headline-kicker {
+  display: inline-block;
+  background: #b00000;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 6px 10px;
+  margin-bottom: 10px;
+  letter-spacing: .4px;
+}
+
+.headline-box h1 {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 36px;
+  line-height: 1.12;
+  font-weight: 900;
+  color: #111;
+  margin: 0;
+  letter-spacing: -0.7px;
+}
+
+.headline-box h1 span {
+  color: #c40000;
+}
+
+@media (max-width: 768px) {
+  .headline-box {
+    margin: 22px auto 18px;
+    padding: 0 13px;
+  }
+
+  .headline-kicker {
+    font-size: 11px;
+    padding: 5px 8px;
+    margin-bottom: 9px;
+  }
+
+  .headline-box h1 {
+    font-size: 25px;
+    line-height: 1.13;
+    letter-spacing: -0.4px;
+  }
+}
+
+		/* Sobrescreve o likes.webp que não existe */
+#fb-comments .comment likes::before {
+    content: "❤️" !important;
+
+    width: 18px;
+    height: 18px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #1877f2;
+    border-radius: 50%;
+
+    font-size: 10px;
+    line-height: 1;
+
+    cursor: pointer;
+}
