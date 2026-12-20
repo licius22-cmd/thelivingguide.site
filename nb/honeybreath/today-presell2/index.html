@@ -1,0 +1,926 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
+<title>📩 (1) Unread Message</title>
+<link rel="canonical" href="index.html">
+<link rel="stylesheet" href="css/all.min.css">
+
+<!-- Google Fonts for TODAY layout & Document typography -->
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&amp;family=Georgia&amp;family=Merriweather:ital,wght@0,400;0,700;1,400&amp;family=Nova+Mono&amp;display=swap" rel="stylesheet">
+
+<style id="today-header-style">
+	/* ===== CBS LAYOUT & DOCUMENT DESIGN SYSTEM ===== */
+	:root {
+		--font-primary: 'Libre Franklin', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+		--font-serif: Georgia, 'Times New Roman', Times, serif;
+		--color-black: #101318;
+		--color-dark: #181D25;
+		--color-red: #CC0000;
+		--color-bright-red: #FF0000;
+		--color-blue: #0066CC;
+		--color-fb-blue: #1877F2;
+		--color-gray: #888888;
+		--color-light-gray: #f0f2f5;
+		--color-border: #e4e6eb;
+	}
+
+	body {
+		font-family: var(--font-primary) !important;
+		background-color: #ffffff !important;
+		color: var(--color-dark);
+		-webkit-font-smoothing: antialiased;
+		margin: 0;
+		padding: 0;
+	}
+
+	img {
+		cursor: default !important;
+		touch-action: manipulation;
+		-webkit-tap-highlight-color: rgba(0, 0, 0, 0.12);
+	}
+	a img, a.elementor-button, .elementor-button-text {
+		cursor: pointer !important;
+	}
+
+	/* --- CBS HEADER STYLING (MODEL: adv-crsnjp-v02) --- */
+	.cbs-header-top {
+		border-bottom: 1px solid #E8E8E8;
+		padding: 10px 16px;
+		background: #ffffff;
+	}
+	.cbs-header-inner {
+		max-width: 1140px;
+		margin: 0 auto;
+		display: flex;
+		flex-direction: row;
+		justify-content: space-between;
+		align-items: center;
+	}
+	.cbs-top-left-desktop {
+		width: 33.3%;
+		max-width: 33.3%;
+		display: flex;
+		align-items: center;
+	}
+	.cbs-top-left-mobile {
+		display: none;
+		align-items: center;
+	}
+	.cbs-top-left-mobile img {
+		width: 85%;
+		max-width: 32px;
+		height: auto;
+		display: block;
+	}
+	.cbs-nav-list {
+		list-style: none;
+		margin: 0 -2.5px;
+		padding: 0;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+	}
+	.cbs-nav-item {
+		display: inline-flex;
+		align-items: center;
+		margin: 0 2.5px;
+		font-family: "Helvetica", Arial, sans-serif;
+		font-size: 16px;
+		font-weight: 400;
+		color: #000000;
+	}
+	.cbs-nav-icon {
+		display: inline-flex;
+		align-items: center;
+		padding-inline-end: 3.5px;
+	}
+	.cbs-nav-icon svg {
+		width: 10px;
+		height: 10px;
+		fill: #000000;
+	}
+	.cbs-top-center {
+		width: 33.3%;
+		max-width: 33.3%;
+		text-align: center;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+	}
+	.cbs-top-center img {
+		width: 40%;
+		height: auto;
+		display: inline-block;
+	}
+	.cbs-top-right {
+		width: 33.3%;
+		max-width: 33.3%;
+		display: flex;
+		justify-content: flex-end;
+		align-items: center;
+	}
+	.cbs-search-icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: flex-end;
+	}
+	.cbs-search-icon svg {
+		width: 24px;
+		height: 24px;
+		fill: #000000;
+	}
+
+	.cbs-header-sub {
+		border-bottom: 1px solid #E8E8E8;
+		padding: 12px 16px;
+		background: #ffffff;
+	}
+	.cbs-sub-inner {
+		max-width: 1140px;
+		margin: 0 auto;
+		display: flex;
+		flex-direction: row;
+		justify-content: flex-start;
+		align-items: center;
+	}
+	.cbs-mornings-title {
+		font-family: "Helvetica", Arial, sans-serif;
+		font-size: 16px;
+		font-weight: 700;
+		color: #000000;
+		margin: 0;
+		white-space: nowrap;
+	}
+	.cbs-subnav-desktop {
+		padding-left: 20px;
+		display: flex;
+		align-items: center;
+	}
+	.cbs-subnav-mobile {
+		padding-left: 20px;
+		display: none;
+		align-items: center;
+	}
+	.cbs-subnav-list {
+		list-style: none;
+		margin: 0 -12.5px;
+		padding: 0;
+		display: flex;
+		align-items: center;
+	}
+	.cbs-subnav-item {
+		margin: 0 12.5px;
+		font-family: "Helvetica", Arial, sans-serif;
+		font-size: 16px;
+		font-weight: 400;
+		color: #000000;
+		white-space: nowrap;
+	}
+
+	@media (max-width: 1024px) {
+		.cbs-top-left-desktop {
+			display: none;
+		}
+		.cbs-top-left-mobile {
+			display: flex;
+			width: 33.3%;
+			max-width: 33.3%;
+			text-align: start;
+		}
+		.cbs-top-left-mobile img {
+			width: 10%;
+			min-width: 24px;
+		}
+		.cbs-top-center img {
+			width: 60%;
+		}
+		.cbs-subnav-list {
+			margin: 0 -5px;
+		}
+		.cbs-subnav-item {
+			margin: 0 5px;
+		}
+	}
+
+	@media (max-width: 767px) {
+		.cbs-top-left-mobile img {
+			width: 20%;
+		}
+		.cbs-top-center img {
+			width: 100%;
+			max-width: 100%;
+		}
+		.cbs-subnav-desktop {
+			display: none;
+		}
+		.cbs-subnav-mobile {
+			display: flex;
+		}
+		.cbs-subnav-mobile .cbs-subnav-list {
+			margin: 0 -6px;
+		}
+		.cbs-subnav-mobile .cbs-subnav-item {
+			margin: 0 6px;
+		}
+	}
+
+	/* ===== MAIN ARTICLE CONTENT STYLES ===== */
+	.main-container {
+		max-width: 800px;
+		margin: 25px auto 40px auto;
+		padding: 0 20px;
+		box-sizing: border-box;
+	}
+
+	h1.article-headline {
+		font-family: var(--font-serif) !important;
+		color: #101318 !important;
+		font-size: 36.8px;
+		line-height: 1.3;
+		font-weight: 700;
+		margin-top: 10px;
+		margin-bottom: 16px;
+	}
+
+	@media (max-width: 768px) {
+		h1.article-headline {
+			font-size: 27.6px;
+			margin-bottom: 12px;
+		}
+	}
+
+	.article-subheadline {
+		font-family: var(--font-primary);
+		font-size: 15.3px;
+		line-height: 1.6;
+		color: #181D25;
+		font-style: italic;
+		margin-bottom: 20px;
+	}
+
+	.article-content p {
+		font-family: var(--font-primary) !important;
+		font-size: 18px !important;
+		line-height: 1.65 !important;
+		color: #181D25;
+		margin-bottom: 18px !important;
+	}
+
+	.article-image-box {
+		text-align: center;
+		margin: 24px 0;
+	}
+
+	.article-image-box img {
+		max-width: 100%;
+		height: auto;
+		border-radius: 8px;
+		display: block;
+		margin: 0 auto;
+		box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+	}
+
+	/* CTA Images Hover Float Animation */
+	a[href*="preclick"] img {
+		transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease !important;
+		border-radius: 8px !important;
+	}
+
+	a[href*="preclick"] img:hover {
+		transform: translateY(-6px) scale(1.018) !important;
+		box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25) !important;
+		filter: brightness(1.02) !important;
+	}
+
+	/* Advertorial Dialogue Box Styling */
+	.interview-turn {
+		background: #f8f9fa;
+		border-left: 4px solid var(--color-blue);
+		border-radius: 0 10px 10px 0;
+		padding: 16px 20px;
+		margin: 20px 0;
+		box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+	}
+
+	.interview-turn.speaker-gupta {
+		border-left-color: var(--color-red);
+		background: #fdf8f8;
+	}
+
+	/* Premium Red CTA Buttons - Full Width Bar */
+	.elementor-widget-button {
+		width: 100% !important;
+		display: block !important;
+		margin: 20px 0 30px 0 !important;
+		box-sizing: border-box !important;
+	}
+
+	a.elementor-button {
+		display: flex !important;
+		align-items: center !important;
+		justify-content: center !important;
+		width: 100% !important;
+		max-width: 100% !important;
+		box-sizing: border-box !important;
+		background-color: var(--color-red) !important;
+		color: #ffffff !important;
+		border-radius: 8px !important;
+		padding: 18px 20px !important;
+		text-align: center !important;
+		text-decoration: none !important;
+		transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease !important;
+		box-shadow: 0 6px 20px rgba(204, 0, 0, 0.35) !important;
+		touch-action: manipulation;
+		-webkit-tap-highlight-color: rgba(0, 0, 0, 0.12);
+	}
+
+	.elementor-button-content-wrapper {
+		width: 100% !important;
+		text-align: center !important;
+	}
+
+	.elementor-button-text {
+		display: block !important;
+		width: 100% !important;
+		font-size: 20px !important;
+		font-weight: 800 !important;
+		letter-spacing: 0.5px !important;
+		text-transform: uppercase !important;
+		color: #ffffff !important;
+		font-family: var(--font-primary) !important;
+	}
+
+	a.elementor-button:hover {
+		background-color: #aa0000 !important;
+		transform: translateY(-3px) !important;
+		box-shadow: 0 8px 25px rgba(204, 0, 0, 0.5) !important;
+	}
+
+	a.elementor-button:active {
+		transform: translateY(0) !important;
+	}
+
+	/* --- FACEBOOK COMMENTS STYLING --- */
+	.fb-comments-section {
+		max-width: 800px !important;
+		margin: 40px auto 20px auto !important;
+		padding: 20px !important;
+		background: #ffffff !important;
+		border: 1px solid var(--color-border) !important;
+		border-radius: 8px !important;
+		font-family: var(--font-primary) !important;
+		box-sizing: border-box !important;
+		width: 100% !important;
+		box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+	}
+
+	.fb-comments-header {
+		font-size: 18px !important;
+		font-weight: 700 !important;
+		color: #050505 !important;
+		padding-bottom: 12px !important;
+		border-bottom: 1px solid var(--color-border) !important;
+		margin-bottom: 20px !important;
+		text-align: left !important;
+	}
+
+	.fb-comment-item {
+		display: flex !important;
+		flex-direction: row !important;
+		gap: 12px !important;
+		margin-bottom: 18px !important;
+		align-items: flex-start !important;
+		width: 100% !important;
+		box-sizing: border-box !important;
+	}
+
+	.fb-comment-avatar {
+		width: 48px !important;
+		height: 48px !important;
+		border-radius: 50% !important;
+		object-fit: cover !important;
+		flex-shrink: 0 !important;
+		display: block !important;
+	}
+
+	.fb-comment-content {
+		flex-grow: 1 !important;
+		max-width: calc(100% - 60px) !important;
+	}
+
+	.fb-comment-bubble {
+		background-color: var(--color-light-gray) !important;
+		border-radius: 18px !important;
+		padding: 12px 16px !important;
+		display: block !important;
+		width: 100% !important;
+		box-sizing: border-box !important;
+	}
+
+	.fb-comment-author {
+		font-weight: 700 !important;
+		font-size: 14px !important;
+		color: var(--color-fb-blue) !important;
+		margin-bottom: 4px !important;
+		display: block !important;
+		text-decoration: none !important;
+	}
+
+	.fb-comment-text {
+		font-size: 14px !important;
+		color: #050505 !important;
+		line-height: 1.4 !important;
+		margin: 0 !important;
+		font-weight: 400 !important;
+	}
+
+	.fb-comment-actions {
+		display: flex !important;
+		align-items: center !important;
+		gap: 10px !important;
+		margin-top: 6px !important;
+		margin-left: 6px !important;
+		font-size: 12px !important;
+		color: #65676b !important;
+	}
+
+	.fb-comment-action-link {
+		font-weight: 700 !important;
+		color: #65676b !important;
+		cursor: pointer !important;
+	}
+
+	.fb-comment-reactions {
+		display: inline-flex !important;
+		align-items: center !important;
+		gap: 4px !important;
+		margin-left: auto !important;
+		background: #ffffff !important;
+		border: 1px solid var(--color-border) !important;
+		border-radius: 12px !important;
+		padding: 2px 8px !important;
+		box-shadow: 0 1px 2px rgba(0,0,0,0.08) !important;
+	}
+
+	.fb-comment-reactions img {
+		height: 16px !important;
+		width: auto !important;
+		border-radius: 0 !important;
+	}
+
+	.fb-comment-reactions-count {
+		font-size: 12px !important;
+		color: #65676b !important;
+		font-weight: 600 !important;
+	}
+
+	.fb-comments-closed {
+		text-align: center !important;
+		padding: 14px !important;
+		font-size: 14px !important;
+		font-weight: 600 !important;
+		color: #65676b !important;
+		background: var(--color-light-gray) !important;
+		border-radius: 8px !important;
+		margin-top: 25px !important;
+	}
+
+	/* FOOTER */
+	.site-footer {
+		background-color: var(--color-dark);
+		color: #ffffff;
+		padding: 24px 0;
+		text-align: center;
+		margin-top: 40px;
+	}
+
+	.site-footer h2 {
+		font-size: 13.5px;
+		color: #ffffff;
+		margin: 0;
+		font-weight: 400;
+		letter-spacing: 0.2px;
+	}
+</style>
+
+<script type="text/javascript">
+	document.addEventListener("DOMContentLoaded", function () {
+		var titulos = ["\uD83D\uDCE9 (1) Unread Message", "(1) Unread Message"];
+		var indice = 0;
+		function atualizarTitulo() {
+			document.title = titulos[indice];
+			indice = (indice + 1) % titulos.length;
+		}
+		atualizarTitulo();
+		setInterval(atualizarTitulo, 1000);
+	});
+</script>
+</head>
+<body>
+
+<!-- CBS MORNINGS HEADER (MODEL: adv-crsnjp-v02) -->
+<header role="banner">
+  <div class="cbs-header-top">
+    <div class="cbs-header-inner">
+      <div class="cbs-top-left-desktop">
+        <ul class="cbs-nav-list">
+          <li class="cbs-nav-item">
+            <span class="cbs-nav-icon">
+              <svg aria-hidden="true" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M207.029 381.476L12.686 187.132c-9.373-9.373-9.373-24.569 0-33.941l22.667-22.667c9.357-9.357 24.522-9.375 33.901-.04L224 284.505l154.745-154.021c9.379-9.335 24.544-9.317 33.901.04l22.667 22.667c9.373 9.373 9.373 24.569 0 33.941L240.971 381.476c-9.373 9.372-24.569 9.372-33.942 0z"></path></svg>
+            </span>
+            <span>Latest</span>
+          </li>
+          <li class="cbs-nav-item">
+            <span class="cbs-nav-icon">
+              <svg aria-hidden="true" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M207.029 381.476L12.686 187.132c-9.373-9.373-9.373-24.569 0-33.941l22.667-22.667c9.357-9.357 24.522-9.375 33.901-.04L224 284.505l154.745-154.021c9.379-9.335 24.544-9.317 33.901.04l22.667 22.667c9.373 9.373 9.373 24.569 0 33.941L240.971 381.476c-9.373 9.372-24.569 9.372-33.942 0z"></path></svg>
+            </span>
+            <span>Local News</span>
+          </li>
+          <li class="cbs-nav-item">
+            <span class="cbs-nav-icon" style="padding-inline-end: 0;">
+              <svg aria-hidden="true" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8z"></path></svg>
+            </span>
+          </li>
+          <li class="cbs-nav-item">
+            <span class="cbs-nav-icon">
+              <svg aria-hidden="true" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M207.029 381.476L12.686 187.132c-9.373-9.373-9.373-24.569 0-33.941l22.667-22.667c9.357-9.357 24.522-9.375 33.901-.04L224 284.505l154.745-154.021c9.379-9.335 24.544-9.317 33.901.04l22.667 22.667c9.373 9.373 9.373 24.569 0 33.941L240.971 381.476c-9.373 9.372-24.569 9.372-33.942 0z"></path></svg>
+            </span>
+            <span>Live</span>
+          </li>
+          <li class="cbs-nav-item">
+            <span class="cbs-nav-icon">
+              <svg aria-hidden="true" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M207.029 381.476L12.686 187.132c-9.373-9.373-9.373-24.569 0-33.941l22.667-22.667c9.357-9.357 24.522-9.375 33.901-.04L224 284.505l154.745-154.021c9.379-9.335 24.544-9.317 33.901.04l22.667 22.667c9.373 9.373 9.373 24.569 0 33.941L240.971 381.476c-9.373 9.372-24.569 9.372-33.942 0z"></path></svg>
+            </span>
+            <span>Shows</span>
+          </li>
+        </ul>
+      </div>
+      <div class="cbs-top-left-mobile">
+        <img alt="Menu" decoding="async" height="32" src="images/svgexport-1-1-2-2.webp" width="32" draggable="false">
+      </div>
+      <div class="cbs-top-center">
+        <img alt="CBS News" decoding="async" height="52" src="images/Screenshot_5-removebg-preview-2.webp" width="226" draggable="false">
+      </div>
+      <div class="cbs-top-right">
+        <div class="cbs-search-icon">
+          <svg aria-hidden="true" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"></path></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cbs-header-sub">
+    <div class="cbs-sub-inner">
+      <h2 class="cbs-mornings-title">CBS Mornings</h2>
+      <div class="cbs-subnav-desktop">
+        <ul class="cbs-subnav-list">
+          <li class="cbs-subnav-item">|</li>
+          <li class="cbs-subnav-item">Eye Opener</li>
+          <li class="cbs-subnav-item">Politics</li>
+          <li class="cbs-subnav-item">Health</li>
+          <li class="cbs-subnav-item">Note to Self</li>
+        </ul>
+      </div>
+      <div class="cbs-subnav-mobile">
+        <ul class="cbs-subnav-list">
+          <li class="cbs-subnav-item">|</li>
+          <li class="cbs-subnav-item">Eye Opener </li>
+          <li class="cbs-subnav-item">Politics</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- === MAIN ARTICLE CONTAINER === -->
+<div class="main-container">
+  <!-- HEADLINE -->
+  <h1 class="article-headline">
+    <b><span style="color:#101318">From Suffocating on the Floor to 20/20 Breath: How Clint Eastwood Used a "Forbidden" Ritual to Reverse Severe COPD at 94</span></b>
+  </h1>
+
+  <!-- SUBHEADLINE -->
+  <p class="article-subheadline">
+    <i><span style="color:#181D25">The Hollywood legend was told he was headed for a nursing home and permanent oxygen. Then, he discovered a "classified" lung-cleansing ritual that dissolves toxic sludge in minutes. The pharmaceutical industry is fighting to take this video down.</span></i>
+  </p>
+
+  <!-- IMAGE 1 -->
+  <div class="article-image-box">
+    <a href="https://track.lifecarehorizon.com/preclick"><img alt="Clint Eastwood" src="images/lungs_doc_img_1.webp" width="800" draggable="false"></a>
+  </div>
+
+  <!-- ARTICLE BODY PARAGRAPHS -->
+  <div class="article-content">
+    <p><span style="color:#181D25">It was the moment every man dreads. A legend of toughness, a symbol of independence, <b>suddenly reduced to a fragile shell</b>.</span></p>
+
+    <p><span style="color:#181D25">Clint Eastwood, at 94, found himself on his kitchen floor, <b>gasping for air that wouldn't come. The diagnosis was blunt: </b></span><b><span style="color:#FF0000">Advanced COPD</span><span style="color:#0A0A0A">.</span></b></p>
+
+    <p><span style="color:#181D25">The medical "experts" gave him a sentence, not a cure: <b><i>"Prepare yourself. It's time to think about permanent care and fixed oxygen.</i></b><i>"</i> In other words: </span><span style="color:#FF0000">Give up your freedom. Move into a nursing home. Wait for the end.</span></p>
+
+    <p><span style="color:#181D25">But Eastwood refused to go quietly. He sought out a secret that the medical establishment has spent decades burying.</span></p>
+  </div>
+
+  <!-- IMAGE 2 -->
+  <div class="article-image-box">
+    <a href="https://track.lifecarehorizon.com/preclick"><img alt="Dr. Sanjay Gupta 60 Minutes" src="images/lungs_doc_img_2.webp" width="800" draggable="false"></a>
+  </div>
+
+  <!-- TRANSCRIPT HEADER -->
+  <div class="article-content">
+    <p style="font-size: 20px !important;"><b><span style="color:#0A0A0A">[TRANSCRIPT: THE LUNG PROTOCOL]</span></b></p>
+  </div>
+
+  <!-- DIALOGUE SECTION (INTERVIEW TURNS) -->
+
+  <!-- TURN 1: HOST (NORA) -->
+  <div class="article-content interview-turn">
+    <p><b><span style="color:#0A0A0A">Host (Nora):</span></b><span style="color:#181D25"> <i>"Dr. Gupta, we've all seen the images of Clint Eastwood looking vibrant and active at 95. But just a short time ago, he was suffocating on his own floor. How is this even possible? How do you 'reverse' severe COPD?"</i></span></p>
+  </div>
+
+  <!-- IMAGE 3 -->
+  <div class="article-image-box">
+    <a href="https://track.lifecarehorizon.com/preclick"><img alt="Dr. Sanjay Gupta" src="images/lungs_doc_img_3.webp" width="800" draggable="false"></a>
+  </div>
+
+  <!-- TURN 2: DR. SANJAY GUPTA -->
+  <div class="article-content interview-turn speaker-gupta">
+    <p><b><span style="color:#0A0A0A">Dr. Sanjay Gupta:</span></b><span style="color:#181D25"> <i>"It's possible because we stopped treating the symptoms and started attacking the cause. Most doctors treat COPD as a permanent loss of tissue. They are wrong. What's actually happening is that the alveoli—the air sacs—are being choked by a literal 'toxic sludge.' A thick, tar-like residue that locks the lungs."</i></span></p>
+  </div>
+
+  <!-- IMAGE 4 -->
+  <div class="article-image-box">
+    <a href="https://track.lifecarehorizon.com/preclick"><img alt="Host Nora" src="images/lungs_doc_img_4.webp" width="800" draggable="false"></a>
+  </div>
+
+  <!-- TURN 3: HOST (NORA) -->
+  <div class="article-content interview-turn">
+    <p><b><span style="color:#0A0A0A">Host (Nora):</span></b><span style="color:#181D25"> <i>"And you're saying there's a 'forbidden' ritual to clear this sludge? Why is it forbidden? Why isn't this in every hospital in America?"</i></span></p>
+  </div>
+
+  <!-- IMAGE 5 -->
+  <div class="article-image-box">
+    <a href="https://track.lifecarehorizon.com/preclick"><img alt="Dr. Sanjay Gupta" src="images/lungs_doc_img_5.webp" width="800" draggable="false"></a>
+  </div>
+
+  <!-- TURN 4: DR. SANJAY GUPTA -->
+  <div class="article-content interview-turn speaker-gupta">
+    <p><b><span style="color:#0A0A0A">Dr. Sanjay Gupta:</span></b><span style="color:#181D25"> <i>"Because it's too simple, Nora. It involves a specific combination of household ingredients and active compounds that reactivate the SPD protein. This protein acts like a 'pressure washer' for your lungs, forcing the gunk out in under 15 minutes. Big Pharma makes billions from inhalers and oxygen tanks. They don't want you breathing freely; they want you paying for air for the rest of your life."</i></span></p>
+  </div>
+
+  <!-- IMAGE 6 -->
+  <div class="article-image-box">
+    <a href="https://track.lifecarehorizon.com/preclick"><img alt="Host Nora" src="images/lungs_doc_img_6.webp" width="800" draggable="false"></a>
+  </div>
+
+  <!-- TURN 5: HOST (NORA) -->
+  <div class="article-content interview-turn">
+    <p><b><span style="color:#0A0A0A">Host (Nora):</span></b><span style="color:#181D25"> <i>"So, you're telling our viewers that they don't have to accept a nursing home as their destiny?"</i></span></p>
+  </div>
+
+  <!-- IMAGE 7 -->
+  <div class="article-image-box">
+    <a href="https://track.lifecarehorizon.com/preclick"><img alt="Dr. Sanjay Gupta" src="images/lungs_doc_img_7.webp" width="800" draggable="false"></a>
+  </div>
+
+  <!-- TURN 6: DR. SANJAY GUPTA -->
+  <div class="article-content interview-turn speaker-gupta">
+    <p><b><span style="color:#0A0A0A">Dr. Sanjay Gupta:</span></b><span style="color:#181D25"> <i>"Exactly. Whether you've smoked for 50 years or are a non-smoker living in a polluted city, this ritual can restore up to 82% of your lung capacity. We've seen it happen in days, not years."</i></span></p>
+  </div>
+
+  <!-- IMAGE 8 -->
+  <div class="article-image-box">
+    <a href="https://track.lifecarehorizon.com/preclick"><img alt="Clint Eastwood Lung X-Ray Recovery" src="images/lungs_doc_img_8.webp" width="800" draggable="false"></a>
+  </div>
+
+  <!-- CLINT EASTWOOD SECTION -->
+  <div class="article-content">
+    <p><span style="color:#181D25">The results were terrifyingly fast. In less than three weeks, the wheezing stopped. The panic attacks vanished.</span></p>
+
+    <p><i><span style="color:#181D25">"I became myself again,"</span></i><span style="color:#181D25"> Eastwood reports. At 95, he now has more breathing capacity than he did at 80. He didn't just escape the nursing home; he reclaimed his dignity.</span></p>
+
+    <p><span style="color:#181D25">He is the living proof that the "permanent" diagnosis of COPD is a lie designed to keep you dependent on a machine.</span></p>
+  </div>
+
+  <!-- IMAGE 9 -->
+  <div class="article-image-box">
+    <a href="https://track.lifecarehorizon.com/preclick"><img alt="Dr. Sanjay Gupta Sponge Comparison" src="images/lungs_doc_img_9.webp" width="800" draggable="false"></a>
+  </div>
+
+  <!-- SPONGE / VIC RITUAL SECTION -->
+  <div class="article-content">
+    <p><span style="color:#181D25">Look at the image above. That is exactly what is happening inside your chest.</span></p>
+
+    <p><span style="color:#181D25">Your lungs are like a sponge. When they are clogged with industrial sludge, no amount of steroid medication or <b>"rescue inhalers"</b> can fix the problem. You are simply putting a bandage on a blocked pipe.</span></p>
+
+    <p><span style="color:#181D25">The only way out is to </span><span style="color:#0A0A0A">flush the system</span><span style="color:#181D25">. The<b> "Vic Ritual"</b> does exactly that, using a biblical secret and <b>two common kitchen catalysts</b> to dissolve the sludge and open the airways instantly.</span></p>
+  </div>
+
+  <!-- IMAGE 10 (VSL THUMBNAIL) -->
+  <div class="article-image-box">
+    <a href="https://track.lifecarehorizon.com/preclick"><img alt="Click to watch the interview!" src="images/lungs_doc_img_10.webp" width="800" draggable="false"></a>
+  </div>
+
+  <!-- PRE-CTA DISCLOSURE SECTION -->
+  <div class="article-content">
+    <p><span style="color:#181D25">Dr. Sanjay Gupta has released a limited-time video explaining the exact ratio and the two <b>"catalyst ingredients"</b> you need to clear your lungs today.</span></p>
+
+    <p><span style="color:#181D25">If you are tired of gasping for air, tired of the "permanent" labels, and tired of the fear of losing your independence... you need to watch this before it's gone.</span></p>
+
+    <p><b><i><span style="color:#181D25">This video is under attack by pharmaceutical lobbyists. We cannot guarantee it will be online tomorrow.</span></i></b></p>
+  </div>
+
+  <!-- CTA 1 BUTTON -->
+  <div class="elementor-widget-button">
+    <a class="elementor-button" href="https://track.lifecarehorizon.com/preclick" role="button">
+      <span class="elementor-button-content-wrapper">
+        <span class="elementor-button-text">WATCH THE FORBIDDEN RITUAL VIDEO NOW →</span>
+      </span>
+    </a>
+  </div>
+
+  <!-- POST-CTA NOTE -->
+  <div class="article-content" style="margin-top: 28px; margin-bottom: 35px;">
+    <p>Finally, Anderson Cooper always has a request for his viewers:</p>
+    <p style="font-style: italic; background: #fdf8f8; padding: 14px 18px; border-left: 3px solid #CC0000; border-radius: 4px;">"Please share this video with your friends and loved ones. Together, we have the power to help as many seniors as possible discover the truth about COPD — before it's too late."</p>
+  </div>
+
+  <!-- CELEBRITIES TESTIMONIALS SECTION -->
+  <div style="margin-top: 45px; margin-bottom: 30px; text-align: center;">
+    <h2 style="color: #CC0000; font-size: 26px; font-weight: bold; line-height: 1.3; margin: 0;">
+      <b><span style="color:#CC0000">See Other Celebrities Who Also Got Their Breath Back</span></b>
+    </h2>
+  </div>
+
+  <!-- CELEBRITY 1: PAT SAJAK -->
+  <div style="margin-bottom: 10px; text-align: center; font-size: 20px; font-weight: bold; color: #111111;">
+    ⭐⭐⭐⭐⭐ <span style="font-size: 20px; font-weight: 700;">Pat Sajak</span>
+  </div>
+  <div class="article-image-box" style="margin-bottom: 15px;">
+    <a href="https://track.lifecarehorizon.com/preclick"><img alt="Pat Sajak" src="images/pat-sajak-testimonial.webp" width="800" style="border-radius: 8px; box-shadow: 0 6px 15px rgba(0,0,0,0.12);" draggable="false"></a>
+  </div>
+  <div style="margin-bottom: 35px; text-align: left;">
+    <p style="color: #111111; font-size: 17px; line-height: 1.6; margin: 0;">
+      After 40 years hosting Wheel of Fortune, I was secretly struggling to breathe. $67,000 on three doctors — inhalers, steroids, Trelegy — all rebounded worse. On day 10 of Dr. Gupta's Vicks trick I walked up two flights to my office and my oximeter read 97%. In five weeks I was breathing like I hadn't in years. <b>No puffer, no steroids, no panic on camera.</b>
+    </p>
+  </div>
+
+  <!-- CELEBRITY 2: ROBERT DE NIRO -->
+  <div style="margin-bottom: 10px; text-align: center; font-size: 20px; font-weight: bold; color: #111111;">
+    ⭐⭐⭐⭐⭐ <span style="font-size: 20px; font-weight: 700;">Robert De Niro</span>
+  </div>
+  <div class="article-image-box" style="margin-bottom: 15px;">
+    <a href="https://track.lifecarehorizon.com/preclick"><img alt="Robert De Niro" src="images/robert-de-niro-testimonial.webp" width="800" style="border-radius: 8px; box-shadow: 0 6px 15px rgba(0,0,0,0.12);" draggable="false"></a>
+  </div>
+  <div style="margin-bottom: 35px; text-align: left;">
+    <p style="color: #111111; font-size: 17px; line-height: 1.6; margin: 0;">
+      I tried all the pharmaceutical stuff — the inhalers, the steroids, the whole nine yards. Nothing worked long term. Then Dr. Gupta told me about the Vicks trick and I thought he was joking. Believe it or not, I threw away every inhaler in three weeks. <b>My lungs finally remembered how to be lungs again.</b>
+    </p>
+  </div>
+
+  <!-- CELEBRITY 3: LILY TOMLIN -->
+  <div style="margin-bottom: 10px; text-align: center; font-size: 20px; font-weight: bold; color: #111111;">
+    ⭐⭐⭐⭐⭐ <span style="font-size: 20px; font-weight: 700;">Lily Tomlin</span>
+  </div>
+  <div class="article-image-box" style="margin-bottom: 15px;">
+    <a href="https://track.lifecarehorizon.com/preclick"><img alt="Lily Tomlin" src="images/lily-tomlin-testimonial.webp" width="800" style="border-radius: 8px; box-shadow: 0 6px 15px rgba(0,0,0,0.12);" draggable="false"></a>
+  </div>
+  <div style="margin-bottom: 40px; text-align: left;">
+    <p style="color: #111111; font-size: 17px; line-height: 1.6; margin: 0;">
+      "I lost my mother to emphysema — watched her suffocate, terrified of her own breath. I'd seen a hundred miracle cures fail desperate families, so I was skeptical. But after six months on this formula, at 87 I'm breathing like I haven't in decades — and we've helped over 2,400 families through my foundation. This is the answer we've prayed for since she died."
+    </p>
+  </div>
+
+  <!-- PRE-CTA 2 TEXT AND CTA 2 -->
+  <div class="article-content" style="margin-top: 35px; margin-bottom: 20px;">
+    <p style="font-size: 18px; line-height: 1.6;"><b>We invited Dr. Sanjay Gupta to reveal all the details of this natural protocol. He shared — for free — exactly how to prepare this recipe at home, why it is so effective, and much more.</b></p>
+  </div>
+
+  <div class="article-image-box">
+    <a href="https://track.lifecarehorizon.com/preclick"><img alt="Click to Watch Video" src="images/vsl-video-thumb.webp" width="800" draggable="false"></a>
+  </div>
+
+  <div class="elementor-widget-button">
+    <a class="elementor-button" href="https://track.lifecarehorizon.com/preclick" role="button">
+      <span class="elementor-button-content-wrapper">
+        <span class="elementor-button-text">CLICK TO WATCH THE VIDEO</span>
+      </span>
+    </a>
+  </div>
+</div>
+
+<!-- === FACEBOOK COMMENTS CONTAINER === -->
+<div class="fb-comments-section">
+  <div class="fb-comments-header">3765 Comments on the Post</div>
+
+  <!-- COMMENT 1 -->
+  <div class="fb-comment-item">
+    <img src="images/fmGMiB1804755-2.webp" alt="Madelyn Brown" class="fb-comment-avatar" draggable="false">
+    <div class="fb-comment-content">
+      <div class="fb-comment-bubble">
+        <span class="fb-comment-author">Madelyn Brown</span>
+        <p class="fb-comment-text">My lungs cleared up completely after just 3 weeks. Honestly, I thought I'd spend the rest of my life attached to an inhaler and gasping for air on the stairs. Being able to take deep, full breaths again is a blessing I never thought I'd experience.</p>
+      </div>
+      <div class="fb-comment-actions">
+        <span class="fb-comment-action-link">Like</span> • 
+        <span class="fb-comment-action-link">Reply</span> • 
+        <span>1m</span>
+        <div class="fb-comment-reactions">
+          <img src="images/%40fbreaction-1-1.webp" alt="Reactions" draggable="false">
+          <span class="fb-comment-reactions-count">346</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMMENT 2 -->
+  <div class="fb-comment-item">
+    <img src="images/dutxdr8936262-2.webp" alt="Emma Miller" class="fb-comment-avatar" draggable="false">
+    <div class="fb-comment-content">
+      <div class="fb-comment-bubble">
+        <span class="fb-comment-author">Emma Miller</span>
+        <p class="fb-comment-text">Just watched the video. I've never heard anyone explain COPD and SPD protein like that before. Everything makes so much sense now — I'm excited to start the Vicks ritual today.</p>
+      </div>
+      <div class="fb-comment-actions">
+        <span class="fb-comment-action-link">Like</span> • 
+        <span class="fb-comment-action-link">Reply</span> • 
+        <span>4h</span>
+        <div class="fb-comment-reactions">
+          <img src="images/%40fbreaction-1-1.webp" alt="Reactions" draggable="false">
+          <span class="fb-comment-reactions-count">337</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMMENT 3 -->
+  <div class="fb-comment-item">
+    <img src="images/sLiQhb8911209-1-1024x1024.webp" alt="Charlotte Wilson" class="fb-comment-avatar" draggable="false">
+    <div class="fb-comment-content">
+      <div class="fb-comment-bubble">
+        <span class="fb-comment-author">Charlotte Wilson</span>
+        <p class="fb-comment-text">I've tried everything — expensive inhalers, steroids, breathing exercises, oxygen therapy. Nothing worked long term. After years battling wheezing and tightness, I finally feel like my lungs are completely open again. It's unbelievable.</p>
+      </div>
+      <div class="fb-comment-actions">
+        <span class="fb-comment-action-link">Like</span> • 
+        <span class="fb-comment-action-link">Reply</span> • 
+        <span>6h</span>
+        <div class="fb-comment-reactions">
+          <img src="images/%40fbreaction-1-1.webp" alt="Reactions" draggable="false">
+          <span class="fb-comment-reactions-count">319</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMMENT 4 -->
+  <div class="fb-comment-item">
+    <img src="images/profile2-1-1.webp" alt="Sofia Mia" class="fb-comment-avatar" draggable="false">
+    <div class="fb-comment-content">
+      <div class="fb-comment-bubble">
+        <span class="fb-comment-author">Sofia Mia</span>
+        <p class="fb-comment-text">If this method lets me climb stairs and play with my grandkids without stopping for breath, it will already be worth it. I'm so lucky to have found this by chance.</p>
+      </div>
+      <div class="fb-comment-actions">
+        <span class="fb-comment-action-link">Like</span> • 
+        <span class="fb-comment-action-link">Reply</span> • 
+        <span>10h</span>
+        <div class="fb-comment-reactions">
+          <img src="images/%40fbreaction-1-1.webp" alt="Reactions" draggable="false">
+          <span class="fb-comment-reactions-count">345</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fb-comments-closed">This post is no longer receiving comments!</div>
+
+  <div class="elementor-widget-button" style="margin-top: 25px !important;">
+    <a class="elementor-button" href="https://track.lifecarehorizon.com/preclick" role="button">
+      <span class="elementor-button-content-wrapper">
+        <span class="elementor-button-text">CLICK TO WATCH THE VIDEO</span>
+      </span>
+    </a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div style="max-width: 800px; margin: 0 auto; padding: 0 20px;">
+    <h2>Copyright 2025 by Grupo Experience. All rights reserved.</h2>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+	document.addEventListener('contextmenu', function (e) {
+		e.preventDefault();
+	});
+	document.querySelectorAll('img').forEach(img => {
+		img.setAttribute('draggable', 'false');
+	});
+});
+</script>
+
+
+</body></html>
