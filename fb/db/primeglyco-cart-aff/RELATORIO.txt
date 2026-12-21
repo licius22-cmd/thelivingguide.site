@@ -1,0 +1,7 @@
+Página HEALTH otimizada.
+Pixels Meta, RedTrack, UTMify e Cloudflare Insights removidos.
+O player de vídeo e serviços externos permanecem necessários ao funcionamento da página e são controlados por terceiros.
+O HTML, estilos e imagens foram reorganizados; imagens grandes convertidas para WebP.
+Alguns recursos já faltavam na cópia original, incluindo hour-glass.png e imagens de fundo inválidas.
+Os botões de compra usam os links de afiliado BuyGoods fornecidos pelo usuário. Os scripts de rastreamento BuyGoods foram inseridos no head. O player e os serviços externos podem realizar coleta de dados.
+Foi removido um script de notificações de compra que já apresentava erro de sintaxe na cópia original.
