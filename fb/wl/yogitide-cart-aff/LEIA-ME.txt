@@ -3,6 +3,6 @@ YogTide — versão otimizada
 Abra index.html ou publique a pasta completa em um servidor estático.
 
 Estrutura: index.html, assets/css/style.css, assets/js/main.js e assets/images/.
-O player Vturb e os links de checkout foram configurados. O quiz e a oferta aparecem após o tempo do vídeo definido em delaySeconds no index.html (2672 segundos = 44 minutos e 32 segundos). Teste o vídeo, delay e checkout em uma janela anônima após publicar.
+O player Vturb e os links de checkout foram configurados. O quiz e a oferta aparecem após o tempo do vídeo definido em delaySeconds no index.html (2665 segundos = 44 minutos e 25 segundos). Teste o vídeo, delay e checkout em uma janela anônima após publicar.
 Os links dos planos direcionam ao checkout Cartpanda.
 O cadastro de newsletter foi removido porque o endereço de envio original era um exemplo e não funcionava. As fontes externas foram substituídas pelas fontes de reserva do sistema.
