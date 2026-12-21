@@ -1,0 +1,8 @@
+YogTide — versão otimizada
+
+Abra index.html ou publique a pasta completa em um servidor estático.
+
+Estrutura: index.html, assets/css/style.css, assets/js/main.js e assets/images/.
+O vídeo original era apenas um espaço reservado. Cole o código de incorporação do player Vturb no index.html, no local indicado, antes do script de delay. A seção do quiz e a oferta ficam ocultas até o tempo configurado no vídeo. Altere delaySeconds no index.html para o tempo desejado em segundos (padrão: 2672, ou 44 minutos e 32 segundos). Sem o player Vturb a seção permanecerá oculta. Teste em uma janela anônima após publicar.
+Os três links de compra no template de preços continuam como exemplos (yourlink.com); substitua-os antes de publicar.
+O cadastro de newsletter foi removido porque o endereço de envio original era um exemplo e não funcionava. As fontes externas foram substituídas pelas fontes de reserva do sistema.
