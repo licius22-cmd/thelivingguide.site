@@ -1,0 +1,59 @@
+* { box-sizing: border-box }
+body { margin: 0; color: #151515; font: 18px/1.45 Arial, sans-serif }
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid #ddd;
+  padding: 14px max(16px, (100% - 1120px)/2);
+  font-size: 11px;
+  text-align: right;
+  color: #555;
+}
+header img { width: 122px; height: auto }
+main { width: min(100% - 32px, 728px); margin: 30px auto 64px }
+.category { color: #b74414; font-weight: bold; font-size: 13px }
+h1 {
+  font: bold clamp(28px, 7.6vw, 48px)/1.06 Georgia, serif;
+  letter-spacing: -.035em;
+  margin: 4px 0 1em;
+}
+article img { display: block; width: 100%; height: auto }
+p { margin: .85em 0 }
+.lead { margin-top: 1.5em }
+figure { margin: 20px 0 30px }
+figcaption {
+  text-align: center;
+  color: #666;
+  font-size: 12px;
+  margin-top: 7px;
+}
+h2 { text-align: center; font-size: clamp(23px, 5vw, 32px); line-height: 1.36 }
+.attention { color: #c62836 }
+a { color: inherit; font-weight: bold; text-underline-offset: 2px }
+.video { display: block; text-decoration: none; margin: 22px 0 }
+.video span {
+  display: block;
+  padding: 16px 4px;
+  text-align: center;
+  color: #555;
+  font-size: clamp(18px, 4vw, 23px);
+  font-weight: normal;
+}
+.video:hover span, .video:focus-visible span { text-decoration: underline }
+aside { margin: 32px 0; line-height: 1.25 }
+small { display: block; margin: 5px 0 16px; font-size: 12px }
+section { padding: 0 3%; font-size: 14px; line-height: 1.4 }
+h3 { border-bottom: 1px solid #ccc; font-size: 15px; padding-bottom: 16px }
+.comment, .reply { display: flex; gap: 9px }
+.reply { margin-left: 44px; padding-left: 8px; border-left: 1px dotted #aaa }
+section img { width: 40px; height: 40px; object-fit: cover }
+.reply img { width: 31px; height: 31px }
+section p { margin: 2px 0 }
+section b, section small { color: #385898 }
+@media (max-width: 480px) {
+  body { font-size: 16px }
+  header img { width: 100px }
+  main { margin-top: 20px }
+}
