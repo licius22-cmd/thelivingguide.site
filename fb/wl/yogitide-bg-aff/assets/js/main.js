@@ -179,3 +179,19 @@ document.addEventListener('click', async event => {
   if (share) { event.preventDefault(); const url = encodeURIComponent(location.href); const links = {x:'https://twitter.com/intent/tweet?url=',fb:'https://www.facebook.com/sharer/sharer.php?u=',in:'https://www.linkedin.com/sharing/share-offsite/?url='}; window.open(links[share.dataset.net] + url, '_blank', 'noopener,noreferrer,width=600,height=500'); }
   if (event.target.closest('.js-copy')) { event.preventDefault(); try { await navigator.clipboard.writeText(location.href); const toast = document.querySelector('.copy-toast'); toast.classList.add('visible'); setTimeout(() => toast.classList.remove('visible'), 1600); } catch { alert('Unable to copy the link.'); } }
 });
+
+// Ao liberar o conteúdo pela Vturb, substitui os comentários pelo quiz.
+const delayedContent = document.querySelector('.esconder');
+const comments = document.getElementById('fb-comments');
+const quizSection = document.getElementById('quiz');
+if (delayedContent && comments && quizSection) {
+  const revealQuiz = () => {
+    if (getComputedStyle(delayedContent).display === 'none') return;
+    observer.disconnect();
+    comments.hidden = true;
+    quizSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  const observer = new MutationObserver(revealQuiz);
+  observer.observe(delayedContent, { attributes: true, attributeFilter: ['style', 'class', 'hidden'] });
+  revealQuiz();
+}
