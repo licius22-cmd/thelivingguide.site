@@ -1,0 +1,105 @@
+/* ===== Base ===== */
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font:400 16px/1.5 "Poppins",sans-serif;color:#212529;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;vertical-align:middle}
+h1,p{margin:0 0 1rem}
+h1{line-height:1.2}
+sup{position:relative;vertical-align:baseline;line-height:0}
+.container{width:100%;max-width:1140px;margin:0 auto;padding:0 12px;text-align:center}
+.only-xl{display:none}
+@media(min-width:1200px){.only-xl{display:inline}}
+
+/* ===== Top bar / vídeo / audiência ===== */
+.topbar{padding:16px 0;background:#de2800;color:#fff;font-size:20px;line-height:36px;text-align:center}
+.video{padding:3% 0;background:linear-gradient(178deg,#000 61%,#4a4a4a 100%)}
+.watch{padding:15px 0;background:#272727;color:#de2800;text-align:center}
+
+/* ===== Conteúdo liberado pela VTurb ===== */
+.reveal{display:none}
+.countdown{padding:30px 0 20px;background:#de2800;color:#fff;font-size:36px;font-weight:600;line-height:48px}
+.countdown .clock{font-size:40px}
+
+/* ===== Ofertas ===== */
+.offers{padding:1rem 0;font-family:"Ubuntu",sans-serif}
+.kits{display:grid;gap:1rem;align-items:center;margin-bottom:1rem}
+@media(min-width:768px){
+  .kits{grid-template-columns:repeat(3,1fr);gap:24px}
+  .kit-basic{order:1}.kit-best{order:2}.kit-popular{order:3}
+}
+.kit{display:block;padding:3px;border:2px solid #4b74b2;border-radius:1em;background:#fff;color:#000;text-decoration:none;text-align:center;transition:scale .4s}
+.kit:hover{scale:1.025}
+.kit .wrap{overflow:hidden;border-radius:9px}
+.kit .tag{grid-area:title;padding:.25em .5em;border-radius:9px 9px 0 0;background:#f9524e;color:#1a1a1a;font-size:20px;font-weight:700}
+.kit .media{grid-area:img}
+.kit .supply{padding:1em .5em;font-size:20px;line-height:1;text-transform:uppercase}
+.kit .supply b{display:block;color:#231f20;font-size:35px}
+.kit .media img{width:auto;max-height:400px}
+.kit .info{grid-area:info}
+.price{display:flex;align-items:center;gap:.25em;width:fit-content;margin:0 auto;line-height:1;text-align:start}
+.price b{font-size:80px;font-weight:900}
+.price sup{font-size:.45em;top:-.5em}
+.price span{font-weight:700}
+.perks{font-weight:700}
+.perks div{padding:.5em;border-bottom:1px dashed #000;font-size:14px;line-height:31px}
+.perks div:first-child{border-top:1px dashed #000;color:red}
+.perks span{display:flex;align-items:center;justify-content:center;gap:.25em;width:fit-content;margin:0 auto;line-height:1}
+.perks svg{width:16px;height:16px;margin-right:10px;fill:currentColor}
+.kit .buy{grid-area:footer}
+.btn{width:88%;margin:.5em auto;padding:.65em;border-radius:.3em;background:linear-gradient(0deg,#dadada 50%,#e0e0e0 51%);box-shadow:0 4px 0 rgba(0,0,0,.2);color:#000;font-size:25px;font-weight:600;line-height:1}
+.cards{max-width:220px;margin-bottom:.5em}
+.totals-box{grid-area:totals;padding-bottom:1em;font-size:20px}
+.totals s{text-decoration-color:red;text-decoration-thickness:2px}
+.shipping{font-weight:700}
+.shipping span{color:#dc3545}
+
+/* Kit em destaque */
+.kit-best .kit{border:3px solid red;color:#fff;text-shadow:0 2px rgba(0,38,121,.64)}
+.kit-best .wrap{background:#f9524e}
+.kit-best .tag{grid-area:header;background:red;color:#fff;font-size:23px;text-transform:uppercase;text-shadow:0 .1em .1em #000}
+.kit-best .media{text-shadow:0 .1em .1em #000}
+.kit-best .supply,.kit-best .supply b{color:#fff}
+.kit-best .media img{max-height:300px}
+.kit-best .price b{text-shadow:0 .08em 0 #000}
+.kit-best .perks div{padding:8px;border-color:#fff;color:#fff;text-shadow:0 .1em .1em #000}
+.kit-best .perks div:first-child{color:#fcdd15}
+.kit-best .btn{background:linear-gradient(0deg,#fccd15 50%,#ffd814 51%);font-weight:700}
+.kit-best .btn:hover{background:linear-gradient(180deg,#fccd15 50%,#ffd814 51%)}
+.kit-best .shipping span{color:#fcdd15}
+
+@media(max-width:767px){
+  .kit .wrap{display:grid;grid-template-areas:"header header" "title info" "img info" "img totals" "footer footer";grid-template-columns:1fr 1fr;align-items:center;column-gap:.5em;padding:.5em 0}
+  .kit-best .wrap{grid-template-areas:"header header" "img info" "img totals" "footer footer"}
+  .kit .tag{padding:0;background:none;font-size:.9em}
+  .kit-best .tag{margin:-.55em 0 .5em;padding:.25em;background:red;font-size:23px}
+  .kit .supply{margin-bottom:10px;padding:0}
+  .kit .supply b{font-size:26px}
+  .price b{font-size:2.8em;letter-spacing:-.06em}
+  .price span{font-size:.65em}
+  .perks div,.kit-best .perks div{padding:.5em 0}
+  .perks span{letter-spacing:-.4px}
+  .btn{margin:0 auto;font-size:1.15em}
+  .cards{display:none}
+  .totals-box{font-size:20px}
+}
+
+.reviews-title{font-family:"Poppins",sans-serif;font-size:36px;font-weight:700;color:#000}
+.reviews-count{font-family:"Poppins",sans-serif;font-size:24px;font-weight:700;color:#000}
+
+/* ===== Garantia ===== */
+.guarantee{padding:50px 0;background:linear-gradient(144deg,#000,#3a3843);color:#fff}
+.guarantee img{margin-bottom:1rem}
+.guarantee h1{font-size:40px;font-weight:900}
+.guarantee p{max-width:840px;margin:0 auto;font-size:20px;font-weight:300;line-height:28px}
+@media(max-width:767px){
+  .guarantee{padding:10% 0}
+  .guarantee img{width:190px}
+  .guarantee h1{font-size:18px}
+  .guarantee p{font-size:16px;line-height:24px}
+  .countdown{font-size:24px;line-height:26px}
+  .countdown .clock{font-size:16px;line-height:26px}
+}
+
+/* ===== Rodapé ===== */
+.footer{padding:40px 0 65px;background:#a6a6a6;color:#fff;font-weight:300}
+.footer p{font-size:11px;line-height:18px}
+.footer a{display:block;margin-bottom:8px;color:#fff;font-size:16px;line-height:18px}
