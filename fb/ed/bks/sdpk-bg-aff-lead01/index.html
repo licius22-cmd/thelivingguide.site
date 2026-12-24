@@ -18,6 +18,26 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&family=Ubuntu:wght@400;700&display=swap">
 <link rel="stylesheet" href="assets/css/main.css">
+<script type="text/javascript" defer="" src="https://tracking.buygoods.com/track/?a=13326&amp;firstcookie=0&amp;tracking_redirect=&amp;referrer=&amp;sessid2=&amp;product=PP_SPK2UNITS_AFF,PP_SPK3UNITS_AFF,PP_SPK6UNITS_AFF&amp;vid1=&amp;vid2=&amp;vid3=&amp;caller_url=https%3A%2F%2Fforsodapeak.com%2Fspk-aff-buy-dtc%2F%3Faff_id%3D1858"></script>
+<script>
+var mysrc = "https://tracking.buygoods.com/track/?a=13326&firstcookie=0"+"&tracking_redirect=&referrer="+encodeURIComponent(document.referrer)+"&sessid2="+ReadCookie('sessid2')+"&product=PP_SPK2UNITS_AFF,PP_SPK3UNITS_AFF,PP_SPK6UNITS_AFF&vid1=&vid2=&vid3=&caller_url="+encodeURIComponent(window.location.href);
+if (typeof add_to_cart !== 'undefined') { mysrc = mysrc+'&add_to_cart='+add_to_cart; }
+var newScript = document.createElement('script');
+newScript.type = 'text/javascript';
+newScript.defer = true;
+newScript.src = mysrc;
+var s = document.getElementsByTagName('script')[0];
+s.parentNode.insertBefore(newScript, s);
+function ReadCookie(name) {
+  name += '=';
+  var parts = document.cookie.split(/;\s*/);
+  for (var i = 0; i < parts.length; i++) {
+    var part = parts[i];
+    if (part.indexOf(name) == 0) return part.substring(name.length);
+  }
+  return '';
+}
+</script>
 </head>
 <body>
 
@@ -48,7 +68,7 @@
       <div class="kits">
 
         <div class="kit-best">
-          <a class="kit" href="https://pay.pagamerican.app/zjV4gQ82?aff=7xrDmLkn" title="6 Bottles">
+          <a class="kit" href="https://buygoods.com/secure/checkout.html?account_id=13326&amp;product_codename=PP_SPK6UNITS_AFF&amp;redirect=aHR0cHM6Ly9pbXByb3ZpbmdvdXJoZWFsdGguY29tL3Nway1hZmYtYnV5LXVwMS8%3D&amp;aff_id=1858" title="6 Bottles">
             <div class="wrap">
               <div class="tag">Best value!</div>
               <div class="media">
@@ -76,7 +96,7 @@
         </div>
 
         <div class="kit-popular">
-          <a class="kit" href="https://pay.pagamerican.app/94SJU2Rg?aff=7xrDmLkn" title="3 Bottles">
+          <a class="kit" href="https://buygoods.com/secure/checkout.html?account_id=13326&amp;product_codename=PP_SPK3UNITS_AFF&amp;redirect=aHR0cHM6Ly9pbXByb3ZpbmdvdXJoZWFsdGguY29tL3Nway1hZmYtYnV5LXVwMS8%3D&amp;aff_id=1858" title="3 Bottles">
             <div class="wrap">
               <div class="tag">Most Popular</div>
               <div class="media">
@@ -103,7 +123,7 @@
         </div>
 
         <div class="kit-basic">
-          <a class="kit" href="https://pay.pagamerican.app/Lk9pzFA0?aff=7xrDmLkn" title="2 Bottles">
+          <a class="kit" href="https://buygoods.com/secure/checkout.html?account_id=13326&amp;product_codename=PP_SPK2UNITS_AFF&amp;redirect=aHR0cHM6Ly9pbXByb3ZpbmdvdXJoZWFsdGguY29tL3Nway1hZmYtYnV5LXVwMS8%3D&amp;aff_id=1858" title="2 Bottles">
             <div class="wrap">
               <div class="tag">Basic</div>
               <div class="media">
@@ -153,5 +173,59 @@
 </footer>
 
 <script src="assets/js/main.js" defer></script>
+<!-- BuyGoods Param Forwarder — subid = clickid do RedTrack -->
+<script>
+(function () {
+  var HOSTS = ["buygoods.com", "bgcheckout.com"];
+  var CID_KEYS = ["rtkcid", "rtkclickid", "clickid", "click_id", "rtk_cid", "cid"];
+  var CID_COOKIES = ["rtkclickid-store", "rtkclickid", "rtkcid"];
+  var KEY = "bg_params";
+
+  var params = {}, fresh = {};
+  try { params = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  new URLSearchParams(location.search).forEach(function (v, k) {
+    if (v) fresh[k] = params[k] = v;
+  });
+
+  function cookie(n) {
+    var m = document.cookie.match("(?:^|; )" + n + "=([^;]*)");
+    return m ? decodeURIComponent(m[1]) : "";
+  }
+
+  // prioridade: URL atual > cookie RedTrack > window.rtkClickID > subid salvo
+  function clickId() {
+    var k = CID_KEYS.find(function (k) { return fresh[k]; });
+    return (k && fresh[k]) || CID_COOKIES.map(cookie).find(Boolean) ||
+      window.rtkClickID || params.subid || "";
+  }
+
+  function decorate(href) {
+    var u;
+    try { u = new URL(href, location.href); } catch (e) { return href; }
+    if (!HOSTS.some(function (h) { return u.hostname === h || u.hostname.endsWith("." + h); })) return href;
+    Object.keys(params).forEach(function (k) {
+      // subid sempre sobrescreve; o resto só entra se o link não tiver
+      if (k === "subid" || !u.searchParams.get(k)) u.searchParams.set(k, params[k]);
+    });
+    return u.href;
+  }
+
+  function run() {
+    var id = clickId();
+    if (id) params.subid = id;
+    try { localStorage.setItem(KEY, JSON.stringify(params)); } catch (e) {}
+    document.querySelectorAll("a[href]").forEach(function (a) {
+      var h = a.getAttribute("href"), n = decorate(h);
+      if (n !== h) a.setAttribute("href", n);
+    });
+  }
+
+  window.bgUrl = decorate; // para redirects via JS: location.href = bgUrl(url)
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
+  else run();
+  // revalida no clique: pega cookie gravado depois do load e links criados depois
+  ["pointerdown", "click"].forEach(function (ev) { document.addEventListener(ev, run, true); });
+})();
+</script>
 </body>
 </html>
