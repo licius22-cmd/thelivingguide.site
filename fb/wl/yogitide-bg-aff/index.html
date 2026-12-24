@@ -1038,6 +1038,62 @@
     <div class="copy-toast">Link copied</div>
 
   <script src="assets/js/main.js" defer></script>
+
+    <!-- BuyGoods Param Forwarder — subid = clickid do RedTrack -->
+<script>
+(function () {
+  var HOSTS = ["buygoods.com", "bgcheckout.com"];
+  var CID_KEYS = ["rtkcid", "rtkclickid", "clickid", "click_id", "rtk_cid", "cid"];
+  var CID_COOKIES = ["rtkclickid-store", "rtkclickid", "rtkcid"];
+  var KEY = "bg_params";
+
+  var params = {}, fresh = {};
+  try { params = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  new URLSearchParams(location.search).forEach(function (v, k) {
+    if (v) fresh[k] = params[k] = v;
+  });
+
+  function cookie(n) {
+    var m = document.cookie.match("(?:^|; )" + n + "=([^;]*)");
+    return m ? decodeURIComponent(m[1]) : "";
+  }
+
+  // prioridade: URL atual > cookie RedTrack > window.rtkClickID > subid salvo
+  function clickId() {
+    var k = CID_KEYS.find(function (k) { return fresh[k]; });
+    return (k && fresh[k]) || CID_COOKIES.map(cookie).find(Boolean) ||
+      window.rtkClickID || params.subid || "";
+  }
+
+  function decorate(href) {
+    var u;
+    try { u = new URL(href, location.href); } catch (e) { return href; }
+    if (!HOSTS.some(function (h) { return u.hostname === h || u.hostname.endsWith("." + h); })) return href;
+    Object.keys(params).forEach(function (k) {
+      // subid sempre sobrescreve; o resto só entra se o link não tiver
+      if (k === "subid" || !u.searchParams.get(k)) u.searchParams.set(k, params[k]);
+    });
+    return u.href;
+  }
+
+  function run() {
+    var id = clickId();
+    if (id) params.subid = id;
+    try { localStorage.setItem(KEY, JSON.stringify(params)); } catch (e) {}
+    document.querySelectorAll("a[href]").forEach(function (a) {
+      var h = a.getAttribute("href"), n = decorate(h);
+      if (n !== h) a.setAttribute("href", n);
+    });
+  }
+
+  window.bgUrl = decorate; // para redirects via JS: location.href = bgUrl(url)
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
+  else run();
+  // revalida no clique: pega cookie gravado depois do load e links criados depois
+  ["pointerdown", "click"].forEach(function (ev) { document.addEventListener(ev, run, true); });
+})();
+</script>
+    
   </body>
 
 </html>
