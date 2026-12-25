@@ -4,7 +4,7 @@
   /* ===== Configuração ===== */
   var PITCH_SECONDS = 3552;            // momento do pitch na VSL (libera as ofertas)
   var COUNTDOWN_SECONDS = 15 * 60;     // contador de escassez
-  var BACK_REDIRECT_URL = "https://rt.lightlivingguide.site/6aece7b8a9a8bf6614f71137";
+  var BACK_REDIRECT_URL = "https://rt.thelivingguide.site/6aece7b8a9a8bf6614f71137";
 
 
   var $ = function (s) { return document.querySelector(s); };
