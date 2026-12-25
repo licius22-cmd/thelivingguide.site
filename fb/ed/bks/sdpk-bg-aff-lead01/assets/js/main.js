@@ -4,7 +4,7 @@
   /* ===== Configuração ===== */
   var PITCH_SECONDS = 3420;            // momento do pitch na VSL (libera as ofertas)
   var COUNTDOWN_SECONDS = 15 * 60;     // contador de escassez
-  var BACK_REDIRECT_URL = "https://fb.mens-tip.online/69d19e481e545eb0d9aa8693"; // "" para desativar
+
 
   var $ = function (s) { return document.querySelector(s); };
   var rand = function (min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; };
