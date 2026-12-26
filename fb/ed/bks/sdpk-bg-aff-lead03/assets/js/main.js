@@ -40,10 +40,26 @@
   });
   watcher.observe(reveal, { attributes: true });
 
-  /* Back redirect */
+  /* Back redirect: repassa UTMs/subs da URL para a campanha de back */
   if (BACK_REDIRECT_URL) {
+    var UTM_TO_SUB = { sub4: "utm_content", sub5: "utm_medium", sub6: "utm_campaign", sub7: "utm_term" };
+    var p = new URLSearchParams(location.search);
+    // descarta macros não preenchidas, ex.: {{ad.name}}
+    Array.from(p.keys()).forEach(function (k) { if (/[{}]/.test(p.get(k))) p.delete(k); });
+    // preenche subs faltantes a partir das UTMs
+    Object.keys(UTM_TO_SUB).forEach(function (sub) {
+      var v = p.get(UTM_TO_SUB[sub]);
+      if (!p.get(sub) && v) p.set(sub, v);
+    });
+    // clickid original vai em sub11; ids do RedTrack não são repassados
+    var cid = p.get("rtkcid") || p.get("clickid");
+    ["rtkcid", "rtkcmpid", "clickid", "cmpid"].forEach(function (k) { p.delete(k); });
+    if (cid) p.set("sub11", cid);
+    var qs = p.toString();
+    var backUrl = BACK_REDIRECT_URL + (qs ? "?" + qs : "");
+
     history.pushState({}, "", location.href);
     history.pushState({}, "", location.href);
-    addEventListener("popstate", function () { location.href = BACK_REDIRECT_URL; });
+    addEventListener("popstate", function () { location.href = backUrl; });
   }
 })();
