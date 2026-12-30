@@ -8,23 +8,17 @@ const tick = setInterval(() => {
 
 const player = document.querySelector('vturb-smartplayer');
 const offers = document.querySelector('#offers');
-const revealAt = 4125;
-const key = `${player.id}-offers-${revealAt}`;
+const delaySeconds = 4461; // 01:14:21 de reprodução
 
-function checkProgress({ detail, currentTarget }) {
-  const time = detail?.time ?? detail?.currentTime ?? detail;
-  if (typeof time !== 'number' || time < revealAt) return;
-  if (detail?.smartAutoPlay?.active || detail?.smartAutoPlay === true ||
-      currentTarget.smartAutoPlay?.active || currentTarget.smartAutoPlay === true) return;
+function syncOffers() {
+  if (typeof player.displayHiddenElements !== 'function') return;
+  offers.style.display = 'none';
   offers.hidden = false;
-  currentTarget.removeEventListener('video:timeupdate', checkProgress);
-  try { localStorage.setItem(key, '1'); } catch {}
+  player.displayHiddenElements(delaySeconds, ['#offers'], { persist: true });
+  player.removeEventListener('player:ready', syncOffers);
+  player.removeEventListener('video:timeupdate', syncOffers);
 }
 
-try { offers.hidden = localStorage.getItem(key) !== '1'; } catch {}
-if (offers.hidden) {
-  player.addEventListener('video:timeupdate', checkProgress);
-  player.addEventListener('player:ready', event => {
-    event.detail?.player?.addEventListener?.('video:timeupdate', checkProgress);
-  });
-}
+player.addEventListener('player:ready', syncOffers);
+// O player assíncrono pode estar pronto antes do carregamento deste script.
+player.addEventListener('video:timeupdate', syncOffers);
